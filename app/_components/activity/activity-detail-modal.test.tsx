@@ -103,7 +103,7 @@ const raw = {
   version: 2,
   whenCreated: new Date("2026-08-11T10:00:00Z"),
   whenModified: new Date("2026-08-11T10:01:00Z"),
-} as unknown as ActionLog;
+} as ActionLog;
 
 describe("ActivityDetailModal", () => {
   it("shows the complete safe action data and omits signing secrets", () => {

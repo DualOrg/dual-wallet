@@ -8,7 +8,7 @@ function actionLog(overrides: Partial<ActionLog> = {}): ActionLog {
   return {
     id: "log-1",
     name: "mint",
-    params: {} as ActionLog["params"],
+    params: {},
     messageHash: "0xmessage",
     account: "0xkernel",
     controller: "0xcontroller",
