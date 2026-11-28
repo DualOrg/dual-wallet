@@ -27,6 +27,34 @@ const item: ObjectDetail = {
   system: { private_source: "must-not-cross" },
 };
 
+class FakePort {
+  peer!: FakePort;
+  onmessage: ((event: MessageEvent<unknown>) => void) | null = null;
+
+  postMessage(data: unknown) {
+    queueMicrotask(() =>
+      this.peer.onmessage?.({ data } as MessageEvent<unknown>),
+    );
+  }
+
+  start() {}
+  close() {}
+}
+
+class FakeMessageChannel {
+  port1: MessagePort;
+  port2: MessagePort;
+
+  constructor() {
+    const one = new FakePort();
+    const two = new FakePort();
+    one.peer = two;
+    two.peer = one;
+    this.port1 = one as unknown as MessagePort;
+    this.port2 = two as unknown as MessagePort;
+  }
+}
+
 describe("authenticated external face bridge", () => {
   it("composes only implemented and injected capability modules", () => {
     const baseline = externalFaceCapabilities({}).map(
@@ -82,6 +110,24 @@ describe("authenticated external face bridge", () => {
         ({ operation }) => operation,
       ),
     ).toEqual(["bridge.ping", "object.current.read"]);
+  });
+
+  it("fills the detail payload hashes from a protocol version 4 object", () => {
+    const context = toAuthenticatedExternalFaceDetailContext({
+      ...item,
+      stateHash: undefined,
+      contentHash: undefined,
+      leaf: "0xleaf",
+      contentCommitment: "0xcommitment",
+    });
+    expect(context.object).toMatchObject({
+      content_hash: "0xcommitment",
+      state_hash: "0xleaf",
+    });
+    expect(context.revision).toEqual({
+      contentHash: "0xcommitment",
+      stateHash: "0xleaf",
+    });
   });
 
   it("keeps detail-only data in the authenticated detail context", () => {
@@ -320,34 +366,6 @@ describe("authenticated external face bridge", () => {
   });
 
   it("connects an allowlisted child over a transferred message port", async () => {
-    class FakePort {
-      peer!: FakePort;
-      onmessage: ((event: MessageEvent<unknown>) => void) | null = null;
-
-      postMessage(data: unknown) {
-        queueMicrotask(() =>
-          this.peer.onmessage?.({ data } as MessageEvent<unknown>),
-        );
-      }
-
-      start() {}
-      close() {}
-    }
-
-    class FakeMessageChannel {
-      port1: MessagePort;
-      port2: MessagePort;
-
-      constructor() {
-        const one = new FakePort();
-        const two = new FakePort();
-        one.peer = two;
-        two.peer = one;
-        this.port1 = one as unknown as MessagePort;
-        this.port2 = two as unknown as MessagePort;
-      }
-    }
-
     const originalChannel = global.MessageChannel;
     const originalEncoder = global.TextEncoder;
     const originalOrigins =
@@ -504,6 +522,98 @@ describe("authenticated external face bridge", () => {
       expect(received.at(-1)).toMatchObject({
         ok: false,
         error: { code: "rate_limited", retryable: true },
+      });
+      host?.close();
+    } finally {
+      global.MessageChannel = originalChannel;
+      global.TextEncoder = originalEncoder;
+      if (originalOrigins === undefined) {
+        delete process.env.NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_ORIGINS;
+      } else {
+        process.env.NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_ORIGINS = originalOrigins;
+      }
+      if (originalApplications === undefined) {
+        delete process.env.NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_APPLICATIONS;
+      } else {
+        process.env.NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_APPLICATIONS =
+          originalApplications;
+      }
+    }
+  });
+
+  it("sends object.changed when only the leaf of a protocol version 4 object changes", async () => {
+    const originalChannel = global.MessageChannel;
+    const originalEncoder = global.TextEncoder;
+    const originalOrigins =
+      process.env.NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_ORIGINS;
+    const originalApplications =
+      process.env.NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_APPLICATIONS;
+    global.MessageChannel =
+      FakeMessageChannel as unknown as typeof MessageChannel;
+    global.TextEncoder = class {
+      encode(value: string) {
+        return new Uint8Array(value.length);
+      }
+    } as typeof TextEncoder;
+    process.env.NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_ORIGINS =
+      "https://dpp.faces.dual.network";
+    process.env.NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_APPLICATIONS =
+      "dual.dpp@1=https://dpp.faces.dual.network/v1/";
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+    try {
+      const postMessage = jest.fn();
+      const v4: ObjectDetail = {
+        ...item,
+        stateHash: undefined,
+        contentHash: undefined,
+        leaf: "0xleaf-one",
+        contentCommitment: "0xcommitment",
+      };
+      const host = startAuthenticatedExternalFaceBridge({
+        frame: {
+          contentWindow: { postMessage },
+        } as unknown as HTMLIFrameElement,
+        displayUrl: "https://dpp.faces.dual.network/v1/embed",
+        context: toAuthenticatedExternalFaceDetailContext(v4),
+        handlers: {},
+      });
+      const [bootstrap, , transferred] = postMessage.mock.calls[0] as [
+        { channel_id: string },
+        string,
+        MessagePort[],
+      ];
+      const childPort = transferred[0];
+      const received: unknown[] = [];
+      childPort.onmessage = (event) => received.push(event.data);
+      childPort.postMessage({
+        type: "dual.face.ready",
+        protocol: "dual.face.bridge",
+        version: 1,
+        channel_id: bootstrap.channel_id,
+        application: { id: "dual.dpp", version: "1.0.0" },
+      });
+      await tick();
+      childPort.postMessage({
+        type: "dual.face.request",
+        protocol: "dual.face.bridge",
+        version: 1,
+        request_id: "request-subscribe",
+        operation: "object.changes.subscribe",
+        payload: {},
+      });
+      await tick();
+      expect(received.at(-1)).toMatchObject({ ok: true });
+
+      // A transfer moves the leaf on and leaves the content commitment as is.
+      host?.updateContext(
+        toAuthenticatedExternalFaceDetailContext({ ...v4, leaf: "0xleaf-two" }),
+      );
+      await tick();
+      expect(received.at(-1)).toMatchObject({
+        type: "dual.face.event",
+        event: "object.changed",
+        payload: { object_id: "object-1", content_hash: "0xcommitment" },
       });
       host?.close();
     } finally {

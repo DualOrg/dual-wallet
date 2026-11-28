@@ -50,8 +50,14 @@ function toExternalFaceObject(item: ObjectDetail): ExternalFaceObject {
   };
 }
 
+// The bridge payload keeps its content_hash/state_hash names. A protocol
+// version 4 object fills them with its content commitment and its leaf, which
+// covers owner, nonce, flags and content, so a face still sees each change.
 function revision(item: ObjectDetail) {
-  return { contentHash: item.contentHash, stateHash: item.stateHash };
+  return {
+    contentHash: item.contentCommitment ?? item.contentHash ?? "",
+    stateHash: item.leaf ?? item.stateHash ?? "",
+  };
 }
 
 export function toInventoryCardExternalFaceContext(
@@ -71,17 +77,18 @@ export function toAuthenticatedExternalFaceDetailContext(
   actions: string[] = [],
   config: object | null = item.display?.config ?? null,
 ): AuthenticatedExternalFaceContext {
+  const current = revision(item);
   return {
     object: {
       ...toExternalFaceObject(item),
       owner: item.owner,
       custom: item.custom ?? {},
-      content_hash: item.contentHash,
-      state_hash: item.stateHash,
+      content_hash: current.contentHash,
+      state_hash: current.stateHash,
     },
     actions: Array.from(new Set(actions)),
     config,
     variant: "detail",
-    revision: revision(item),
+    revision: current,
   };
 }

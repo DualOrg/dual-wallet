@@ -45,6 +45,8 @@ jest.mock("next-intl", () => ({
         modified: "Last updated",
         stateHash: "State hash",
         contentHash: "Content hash",
+        leaf: "Leaf",
+        contentCommitment: "Content commitment",
         templateId: "Template ID",
       })[key] ?? key,
 }));
@@ -116,6 +118,29 @@ describe("ObjectDetail", () => {
     ).toBeTruthy();
     expect(within(dialog).getByText("state-hash")).toBeTruthy();
     expect(within(dialog).getByText("content-hash")).toBeTruthy();
+  });
+
+  it("shows the leaf and content commitment of a protocol version 4 object", () => {
+    render(
+      <ObjectDetail
+        item={{
+          ...item,
+          stateHash: undefined,
+          contentHash: undefined,
+          leaf: "0xleaf",
+          contentCommitment: "0xcommitment",
+        }}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "More pass options" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show details" }));
+
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByText("Leaf")).toBeTruthy();
+    expect(within(dialog).getByText("0xleaf")).toBeTruthy();
+    expect(within(dialog).getByText("0xcommitment")).toBeTruthy();
+    expect(within(dialog).queryByText("State hash")).toBeNull();
+    expect(within(dialog).queryByText("Content hash")).toBeNull();
   });
 
   it("leaves an assigned card face unchanged", () => {

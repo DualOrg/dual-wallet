@@ -56,7 +56,7 @@ function surfaceColour(config?: object) {
 
 function toObjectPresentation(
   objectId: string,
-  contentRevision: string,
+  contentRevision: string | undefined,
   value?: ObjectDisplay,
 ): ObjectPresentation | undefined {
   if (!value) return undefined;
@@ -72,7 +72,7 @@ function toObjectPresentation(
   ) {
     return {
       kind: "document",
-      url: `/api${value.href}?revision=${encodeURIComponent(value.revision)}&content=${encodeURIComponent(contentRevision)}`,
+      url: `/api${value.href}?revision=${encodeURIComponent(value.revision)}&content=${encodeURIComponent(contentRevision ?? "")}`,
       mediaType: value.mediaType,
       aspectRatio,
       interactive: value.interactive,
@@ -135,11 +135,17 @@ function toObjectDetail(
     version: value.version,
     stateHash: value.stateHash,
     contentHash: value.contentHash,
+    leaf: value.leaf,
+    contentCommitment: value.contentCommitment,
     createdAt: value.whenCreated,
     modifiedAt: value.whenModified,
     custom: value.custom,
     system: value.system,
-    display: toObjectPresentation(value.id, value.contentHash, display),
+    display: toObjectPresentation(
+      value.id,
+      value.contentCommitment ?? value.contentHash,
+      display,
+    ),
   };
 }
 
@@ -178,6 +184,8 @@ function affectedObject(
     nextStateHash: value.nextStateHash,
     prevIntegrityHash: value.prevIntegrityHash,
     integrityHash: value.integrityHash,
+    prevLeaf: value.prevLeaf,
+    newLeaf: value.newLeaf,
     stateChangeId: value.stateChangeId,
     changeType: value.changeType,
   };
@@ -237,6 +245,8 @@ export function toActivityEntry(value: ActionLog): ActivityEntry {
       totalFee: value.totalFee,
       totalFeeWei: value.totalFeeWei,
       nonce: value.nonce,
+      salt: value.salt,
+      deadline: value.deadline,
       permit: value.permit ? activityPermit(value.permit) : undefined,
       access: value.access ? activityAccess(value.access) : undefined,
       authenticationType: value.auth.type,

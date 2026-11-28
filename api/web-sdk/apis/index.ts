@@ -6,7 +6,6 @@ export * from './EbusApi';
 export * from './ExplorerApi';
 export * from './FacesApi';
 export * from './IndexerApi';
-export * from './IntegrationsApi';
 export * from './NotificationsApi';
 export * from './ObjectsApi';
 export * from './OrganizationsApi';

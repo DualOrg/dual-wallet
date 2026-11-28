@@ -41,11 +41,22 @@ describe("executeInventoryAction", () => {
 
   beforeEach(() => jest.clearAllMocks());
 
-  it("uses the standard authenticated HTTP path for email sessions", async () => {
+  // What the challenge covers besides the action: sent back unchanged.
+  const signed = {
+    refs: [{ id: "0x0000000000000000000000a1", nonce: 3 }],
+    salt: `0x${"0".repeat(64)}`,
+    deadline: 1_900_000_000,
+  };
+
+  it("sends the prepared refs, salt and deadline without auth for email sessions", async () => {
     const executeAction = jest
       .fn()
       .mockResolvedValue({ actionId: "action-1", steps: [] });
-    const prepareAction = jest.fn();
+    const prepareAction = jest.fn().mockResolvedValue({
+      ...signed,
+      challenge: "AQIDBA",
+      action: preparedAction,
+    });
     mockedApi.mockReturnValue({
       executeAction,
       prepareAction,
@@ -53,9 +64,12 @@ describe("executeInventoryAction", () => {
 
     await executeInventoryAction(action, "email");
 
-    expect(prepareAction).not.toHaveBeenCalled();
+    expect(prepareAction).toHaveBeenCalledWith({
+      prepareExecuteRequest: { action },
+    });
+    expect(mockedPasskey).not.toHaveBeenCalled();
     expect(executeAction).toHaveBeenCalledWith({
-      executeRequest: { action, nonce: 0 },
+      executeRequest: { action: preparedAction, ...signed },
     });
   });
 
@@ -64,7 +78,7 @@ describe("executeInventoryAction", () => {
       .fn()
       .mockResolvedValue({ actionId: "action-1", steps: [] });
     const prepareAction = jest.fn().mockResolvedValue({
-      nonce: 7,
+      ...signed,
       challenge: "AQIDBA",
       action: preparedAction,
     });
@@ -89,7 +103,7 @@ describe("executeInventoryAction", () => {
     expect(executeAction).toHaveBeenCalledWith({
       executeRequest: {
         action: preparedAction,
-        nonce: 7,
+        ...signed,
         auth: {
           type: "webauthn",
           challenge: "AQIDBA",
@@ -108,7 +122,7 @@ describe("executeInventoryAction", () => {
       .fn()
       .mockResolvedValue({ actionId: "action-1", steps: [] });
     const prepareAction = jest.fn().mockResolvedValue({
-      nonce: 8,
+      ...signed,
       challenge: "AQIDBA",
       action: preparedAction,
     });
@@ -132,7 +146,7 @@ describe("executeInventoryAction", () => {
     expect(executeAction).toHaveBeenCalledWith({
       executeRequest: {
         action: preparedAction,
-        nonce: 8,
+        ...signed,
         auth: {
           type: "personal_sign",
           challenge: "AQIDBA",
@@ -142,13 +156,21 @@ describe("executeInventoryAction", () => {
     });
   });
 
-  it("executes the request action when prepare returns none", async () => {
+  it("sends an empty refs list and the drawn salt for a mint", async () => {
+    const mint = { mint: { templateId: "template-1", num: 1 } };
+    const mintSigned = {
+      refs: [],
+      salt: `0x${"ab".repeat(32)}`,
+      deadline: 1_900_000_000,
+    };
     const executeAction = jest
       .fn()
       .mockResolvedValue({ actionId: "action-1", steps: [] });
-    const prepareAction = jest
-      .fn()
-      .mockResolvedValue({ nonce: 9, challenge: "AQIDBA" });
+    const prepareAction = jest.fn().mockResolvedValue({
+      ...mintSigned,
+      challenge: "AQIDBA",
+      action: mint,
+    });
     mockedApi.mockReturnValue({
       executeAction,
       prepareAction,
@@ -161,10 +183,12 @@ describe("executeInventoryAction", () => {
       signatureS: "0x02",
     });
 
-    await executeInventoryAction(action, "passkey");
+    await executeInventoryAction(mint, "passkey");
 
-    expect(executeAction).toHaveBeenCalledWith({
-      executeRequest: expect.objectContaining({ action, nonce: 9 }),
-    });
+    const request = executeAction.mock.calls[0][0].executeRequest;
+    expect(request).toEqual(
+      expect.objectContaining({ action: mint, ...mintSigned }),
+    );
+    expect(request).not.toHaveProperty("nonce");
   });
 });

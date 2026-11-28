@@ -138,9 +138,9 @@ This package must have a server-only export condition so it cannot be bundled in
 The common prepare/sign/execute state machine.
 
 - validates an action against capabilities returned by the API;
-- calls `POST /ebus/prepare` for self-custodial methods;
+- calls `POST /ebus/prepare` for every method, the email path included, so a retry cannot run the action twice;
 - signs the exact returned challenge with passkey or EOA;
-- submits `POST /ebus/execute` with the returned nonce and typed `AuthBundle`;
+- submits `POST /ebus/execute` with the returned action, `refs`, `salt` and `deadline` and, for a self-custodial method, the typed `AuthBundle`;
 - supports the server-managed email path;
 - normalizes cancellation, rejection, stale nonce, authorization, and execution errors;
 - never logs challenges, signatures, permits, or auth bundles.
@@ -369,7 +369,7 @@ The application BFF submits the standard action through its allowed backend rout
 2. BFF calls `POST /ebus/prepare` using its server-held access token.
 3. Browser signs the exact returned challenge with `navigator.credentials.get()`.
 4. Browser sends the WebAuthn assertion to the app BFF.
-5. BFF submits the unchanged action, returned nonce, and `webauthn` auth bundle to `POST /ebus/execute`.
+5. BFF submits the returned action, `refs`, `salt`, `deadline`, and `webauthn` auth bundle unchanged to `POST /ebus/execute`.
 
 The passkey RP ID must be a registrable suffix that covers the dedicated origins, and every origin must be explicitly allowed by the backend. If that cannot be guaranteed, use a central DUAL signing window/origin rather than weakening WebAuthn origin validation.
 
@@ -377,7 +377,7 @@ The passkey RP ID must be a registrable suffix that covers the dedicated origins
 
 1. App asks its BFF to prepare the action.
 2. Browser wallet signs the exact prepared challenge using `personal_sign`.
-3. BFF submits the action, nonce, challenge, and signature.
+3. BFF submits the returned action, `refs`, `salt`, `deadline`, challenge, and signature.
 
 The application never asks for or handles an EOA private key.
 

@@ -18,11 +18,13 @@ SESSION_SECRET_NAME ?=
 # longer have to be pinned to 1. Left at 1 until someone picks a ceiling.
 MAX_INSTANCES ?= 1
 
-API_URL ?= https://api.dual.network
+# The DUAL hosts per ENV: prod is wallet.dual.network, dev is wallet-dev
+# against the dev gateway (dev base passkeys accept only that origin).
+API_URL ?= $(if $(filter dev,$(ENV)),https://api-dev.dual.network,https://api.dual.network)
 SANDBOX_API_URL ?=
-VIEWER_BASE_DOMAIN ?= wallet.dual.network
+VIEWER_BASE_DOMAIN ?= $(if $(filter dev,$(ENV)),wallet-dev.dual.network,wallet.dual.network)
 DEFAULT_ORGANIZATION_ID ?=
-NEXT_PUBLIC_APP_URL ?= https://wallet.dual.network
+NEXT_PUBLIC_APP_URL ?= $(if $(filter dev,$(ENV)),https://wallet-dev.dual.network,https://wallet.dual.network)
 NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_ORIGINS ?= https://faces.dual.network
 NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_APPLICATIONS ?= dual.dpp@1=https://faces.dual.network/dpp/v1/
 
