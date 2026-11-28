@@ -178,8 +178,8 @@ The defaults are `API_URL=https://api.dual.network`, an empty
 `SANDBOX_API_URL` (sandbox off),
 `VIEWER_BASE_DOMAIN=wallet.dual.network`,
 `NEXT_PUBLIC_APP_URL=https://wallet.dual.network`
-(`ENV=dev`: `https://api-testnet.dual.network`, `wallet-testnet.dual.network`
-and `https://wallet-testnet.dual.network`), and
+(`ENV=dev`: `https://api-dev.dual.network`, `wallet-dev.dual.network`
+and `https://wallet-dev.dual.network`), and
 `NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_ORIGINS=https://faces.dual.network`.
 `NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_APPLICATIONS` binds each application ID and
 major version to an exact URL path prefix; the production default is

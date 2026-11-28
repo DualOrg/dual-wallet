@@ -18,13 +18,13 @@ SESSION_SECRET_NAME ?=
 # longer have to be pinned to 1. Left at 1 until someone picks a ceiling.
 MAX_INSTANCES ?= 1
 
-# The DUAL hosts per ENV: prod is wallet.dual.network, dev is wallet-testnet
+# The DUAL hosts per ENV: prod is wallet.dual.network, dev is wallet-dev
 # against the dev gateway (dev base passkeys accept only that origin).
-API_URL ?= $(if $(filter dev,$(ENV)),https://api-testnet.dual.network,https://api.dual.network)
+API_URL ?= $(if $(filter dev,$(ENV)),https://api-dev.dual.network,https://api.dual.network)
 SANDBOX_API_URL ?=
-VIEWER_BASE_DOMAIN ?= $(if $(filter dev,$(ENV)),wallet-testnet.dual.network,wallet.dual.network)
+VIEWER_BASE_DOMAIN ?= $(if $(filter dev,$(ENV)),wallet-dev.dual.network,wallet.dual.network)
 DEFAULT_ORGANIZATION_ID ?=
-NEXT_PUBLIC_APP_URL ?= $(if $(filter dev,$(ENV)),https://wallet-testnet.dual.network,https://wallet.dual.network)
+NEXT_PUBLIC_APP_URL ?= $(if $(filter dev,$(ENV)),https://wallet-dev.dual.network,https://wallet.dual.network)
 NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_ORIGINS ?= https://faces.dual.network
 NEXT_PUBLIC_EXTERNAL_FACE_BRIDGE_APPLICATIONS ?= dual.dpp@1=https://faces.dual.network/dpp/v1/
 
