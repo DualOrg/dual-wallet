@@ -197,8 +197,16 @@ export function ObjectDetail({
     [t("version"), item.version],
     [t("created"), date(item.createdAt)],
     [t("modified"), date(item.modifiedAt)],
-    [t("stateHash"), item.stateHash],
-    [t("contentHash"), item.contentHash],
+    // A protocol version 4 object carries a leaf instead of the version 3 hashes.
+    ...(item.leaf !== undefined
+      ? ([
+          [t("leaf"), item.leaf],
+          [t("contentCommitment"), item.contentCommitment],
+        ] as Array<[string, unknown]>)
+      : ([
+          [t("stateHash"), item.stateHash],
+          [t("contentHash"), item.contentHash],
+        ] as Array<[string, unknown]>)),
     [t("templateId"), item.templateId],
   ];
   const system = Object.entries(item.system ?? {}).map(

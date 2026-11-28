@@ -22,7 +22,11 @@ jest.mock("next-intl", () => ({
         version: "Version",
         version1: "V1 · Historical",
         version2: "V2 · Kernel",
+        version3: "V3 · Kernel",
+        version4: "V4 · Kernel",
         nonce: "Nonce",
+        salt: "Salt",
+        signatureDeadline: "Signature deadline",
         created: "Created",
         modified: "Last modified",
         authentication: "Authentication method",
@@ -52,6 +56,8 @@ jest.mock("next-intl", () => ({
         nextStateHash: "Next state hash",
         previousIntegrityHash: "Previous integrity hash",
         integrityHash: "Integrity hash",
+        previousLeaf: "Previous leaf",
+        newLeaf: "New leaf",
         permit: "Permit",
         access: "Access policy",
         securityNote: "Sensitive values are hidden.",
@@ -97,7 +103,7 @@ const raw = {
   version: 2,
   whenCreated: new Date("2026-08-11T10:00:00Z"),
   whenModified: new Date("2026-08-11T10:01:00Z"),
-} as ActionLog;
+} as unknown as ActionLog;
 
 describe("ActivityDetailModal", () => {
   it("shows the complete safe action data and omits signing secrets", () => {
@@ -126,5 +132,46 @@ describe("ActivityDetailModal", () => {
       screen.getByRole("button", { name: "Close activity details" }),
     );
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("labels version 3 logs", () => {
+    render(
+      <ActivityDetailModal
+        entry={toActivityEntry({ ...raw, version: 3 })}
+        onClose={jest.fn()}
+      />,
+    );
+    expect(screen.getAllByText("V3 · Kernel")).toHaveLength(2);
+  });
+
+  it("shows a version 4 log with its salt, deadline and leaves and no nonce", () => {
+    const entry = toActivityEntry({
+      ...raw,
+      version: 4,
+      nonce: undefined,
+      salt: `0x${"ab".repeat(32)}`,
+      deadline: 1_900_000_000,
+      affectedObjects: [
+        {
+          id: "object-1",
+          templateId: "template-1",
+          prevLeaf: "0xprev-leaf",
+          newLeaf: "0xnew-leaf",
+          stateChangeId: "state-change-1",
+          changeType: "transfer",
+        },
+      ],
+    });
+    render(<ActivityDetailModal entry={entry} onClose={jest.fn()} />);
+
+    expect(screen.getAllByText("V4 · Kernel")).toHaveLength(2);
+    expect(screen.queryByText("Nonce")).toBeNull();
+    expect(screen.getByText(`0x${"ab".repeat(32)}`)).toBeTruthy();
+    expect(
+      screen.getByText(new Date(1_900_000_000 * 1000).toISOString()),
+    ).toBeTruthy();
+    expect(screen.getByText("0xprev-leaf")).toBeTruthy();
+    expect(screen.getByText("0xnew-leaf")).toBeTruthy();
+    expect(screen.queryByText("Previous state hash")).toBeNull();
   });
 });

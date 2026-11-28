@@ -48,10 +48,10 @@ export const smartObject = {
   template_id: "507f1f77bcf86cd799439012",
   nonce: 1,
   version: 3,
-  state_hash: "0xstatehash",
-  content_hash: "0xcontenthash",
-  integrity_hash: "0xintegrityhash",
-  prev_integrity_hash: "0xprevintegrityhash",
+  protocol_version: 4,
+  leaf: "0xleaf",
+  content_commitment: "0xcontentcommitment",
+  flags: 0,
   custom: { tier: "founder" },
   system: { transferable: true },
   when_created: "2026-01-10T10:00:00.000Z",
@@ -94,12 +94,29 @@ export const actionLog = {
   when_modified: "2026-02-15T09:31:00.000Z",
 };
 
+// A protocol version 4 log: refs, salt and deadline instead of the account
+// nonce, and leaves instead of the version 3 hashes.
 export const secondActionLog = {
   ...actionLog,
   id: "action-log-e2e-2",
   name: "transfer",
   alias: "Transfer membership",
   params: { id: smartObject.id, to: "0xrecipient" },
+  nonce: undefined,
+  refs: [{ id: smartObject.id, nonce: 1 }],
+  salt: `0x${"0".repeat(64)}`,
+  deadline: 1_900_000_000,
+  affected_objects: [
+    {
+      id: smartObject.id,
+      template_id: smartObject.template_id,
+      prev_leaf: "0xprevleaf",
+      new_leaf: "0xnewleaf",
+      state_change_id: "state-change-e2e-2",
+      change_type: "transfer",
+    },
+  ],
+  version: 4,
   message_hash: "0xsecondmessagehash",
   hash: "0x9876543210abcdef9876543210abcdef",
   when_created: "2026-02-14T09:30:00.000Z",
@@ -213,7 +230,9 @@ export async function mockBackend(page: Page) {
     }
     if (request.method() === "POST" && path === "/api/backend/ebus/prepare") {
       return json(route, {
-        nonce: 2,
+        refs: [{ id: smartObject.id, nonce: 1 }],
+        salt: `0x${"0".repeat(64)}`,
+        deadline: 1_900_000_000,
         challenge: "AQIDBA",
         action: request.postDataJSON().action,
       });

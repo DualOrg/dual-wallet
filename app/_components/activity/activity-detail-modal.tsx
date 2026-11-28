@@ -36,7 +36,7 @@ export function ActivityDetailModal({
 
   if (!entry) return null;
   const detail = entry.detail;
-  const versionLabel = detail.version === 1 ? t("version1") : t("version2");
+  const versionLabel = t(`version${detail.version}`);
   const formatDate = (value: Date) =>
     format.dateTime(value, { dateStyle: "medium", timeStyle: "medium" });
 
@@ -76,6 +76,15 @@ export function ActivityDetailModal({
             <DetailField label={t("alias")} value={detail.alias} />
             <DetailField label={t("version")} value={versionLabel} />
             <DetailField label={t("nonce")} value={detail.nonce} />
+            <DetailField label={t("salt")} value={detail.salt} />
+            <DetailField
+              label={t("signatureDeadline")}
+              value={
+                detail.deadline === undefined
+                  ? undefined
+                  : formatDate(new Date(detail.deadline * 1000))
+              }
+            />
             <DetailField
               label={t("created")}
               value={formatDate(detail.whenCreated)}
@@ -179,6 +188,11 @@ export function ActivityDetailModal({
                   label={t("integrityHash")}
                   value={object.integrityHash}
                 />
+                <DetailField
+                  label={t("previousLeaf")}
+                  value={object.prevLeaf}
+                />
+                <DetailField label={t("newLeaf")} value={object.newLeaf} />
               </dl>
             ))}
           </div>

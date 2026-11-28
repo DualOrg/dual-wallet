@@ -8,8 +8,12 @@ export interface ObjectDetail {
   owner: string;
   templateId: string;
   version: number;
-  stateHash: string;
-  contentHash: string;
+  // Protocol version 3 fingerprints; absent on version 4 records.
+  stateHash?: string;
+  contentHash?: string;
+  // Protocol version 4 fingerprints; absent on version 3 records.
+  leaf?: string;
+  contentCommitment?: string;
   createdAt: Date;
   modifiedAt: Date;
   custom?: object;
@@ -36,7 +40,7 @@ export interface InventoryObject extends ObjectDetail {
 }
 
 export type ActivityStatus = "pending" | "completed" | "failed";
-export type ActivityVersion = 1 | 2;
+export type ActivityVersion = 1 | 2 | 3 | 4;
 // Mirrors AuthBundleTypeEnum in the generated SDK. "internal" is an unsigned
 // protocol action created only by trusted backend migrations — no controller
 // signed it, so it has no counterpart among the client-side signing methods.
@@ -54,10 +58,14 @@ export interface ActivityParameters {
 export interface ActivityAffectedObject {
   id: string;
   templateId: string;
-  prevStateHash: string;
-  nextStateHash: string;
-  prevIntegrityHash: string;
-  integrityHash: string;
+  // Version 3 and earlier logs.
+  prevStateHash?: string;
+  nextStateHash?: string;
+  prevIntegrityHash?: string;
+  integrityHash?: string;
+  // Version 4 logs.
+  prevLeaf?: string;
+  newLeaf?: string;
   stateChangeId: string;
   changeType: string;
 }
@@ -108,7 +116,11 @@ export interface ActivityDetail {
   tokenPrice: string;
   totalFee: string;
   totalFeeWei: string;
-  nonce: number;
+  // Version 3 and earlier: the account nonce. Version 4 signs a salt and a
+  // deadline instead.
+  nonce?: number;
+  salt?: string;
+  deadline?: number;
   permit?: ActivityPermit;
   access?: ActivityAccess;
   authenticationType: ActivityAuthenticationType;

@@ -8,7 +8,7 @@ function actionLog(overrides: Partial<ActionLog> = {}): ActionLog {
   return {
     id: "log-1",
     name: "mint",
-    params: {},
+    params: {} as ActionLog["params"],
     messageHash: "0xmessage",
     account: "0xkernel",
     controller: "0xcontroller",
@@ -155,6 +155,78 @@ describe("inventory adapters", () => {
 
     expect(after).not.toBe(before);
     expect(after).toContain("content=content-two");
+  });
+
+  it("maps a protocol version 4 object and keys its display by the content commitment", () => {
+    const value = {
+      id: "0x0000000000000000000000a1",
+      metadata: { name: "Membership" },
+      owner: "0x123",
+      templateId: "template-1",
+      version: 2,
+      protocolVersion: 4,
+      leaf: "0xleaf",
+      contentCommitment: "0xcommitment-one",
+      flags: 0,
+      whenCreated: new Date("2026-01-01T00:00:00Z"),
+      whenModified: new Date("2026-02-01T00:00:00Z"),
+    } as SmartObject;
+    const display = {
+      faceId: "face-1",
+      variant: "card",
+      mediaType: "text/html",
+      href: "/public/objects/0x0000000000000000000000a1/display/card",
+      revision: "one",
+      interactive: false,
+    } as ObjectDisplay;
+
+    const item = toInventoryObject(value, display);
+    expect(item).toMatchObject({
+      leaf: "0xleaf",
+      contentCommitment: "0xcommitment-one",
+    });
+    expect(item.stateHash).toBeUndefined();
+    expect(item.display?.url).toContain("content=0xcommitment-one");
+    expect(
+      toInventoryObject(
+        { ...value, contentCommitment: "0xcommitment-two" },
+        display,
+      ).display?.url,
+    ).toContain("content=0xcommitment-two");
+  });
+
+  it("maps a version 4 log with signed salt, deadline and leaves and no nonce", () => {
+    const entry = toActivityEntry(
+      actionLog({
+        version: 4,
+        nonce: undefined,
+        refs: [{ id: "0x0000000000000000000000a1", nonce: 3 }],
+        salt: `0x${"0".repeat(64)}`,
+        deadline: 1_900_000_000,
+        affectedObjects: [
+          {
+            id: "0x0000000000000000000000a1",
+            templateId: "template-1",
+            prevLeaf: "0xprev-leaf",
+            newLeaf: "0xnew-leaf",
+            stateChangeId: "state-change-1",
+            changeType: "read",
+          },
+        ],
+      }),
+    );
+
+    expect(entry.version).toBe(4);
+    expect(entry.detail).toMatchObject({
+      salt: `0x${"0".repeat(64)}`,
+      deadline: 1_900_000_000,
+    });
+    expect(entry.detail.nonce).toBeUndefined();
+    expect(entry.detail.affectedObjects[0]).toMatchObject({
+      prevLeaf: "0xprev-leaf",
+      newLeaf: "0xnew-leaf",
+      changeType: "read",
+    });
   });
 
   it("accepts an HTTPS HTML face URL as an external document", () => {

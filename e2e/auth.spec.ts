@@ -151,13 +151,16 @@ test("passkey login signs an inventory action challenge", async ({ page }) => {
 
   expect(body).toMatchObject({
     action: { pickup: { id: smartObject.id } },
-    nonce: 2,
+    refs: [{ id: smartObject.id, nonce: 1 }],
+    salt: `0x${"0".repeat(64)}`,
+    deadline: 1_900_000_000,
     auth: {
       type: "webauthn",
       challenge: "AQIDBA",
       credential_id: "credential-e2e-1",
     },
   });
+  expect(body).not.toHaveProperty("nonce");
   expect(body.auth.signature_r).toMatch(/^0x0+1$/);
   expect(body.auth.signature_s).toMatch(/^0x0+2$/);
   await expect(

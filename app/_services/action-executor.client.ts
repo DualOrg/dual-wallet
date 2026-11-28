@@ -29,25 +29,29 @@ export async function executeInventoryAction(
 ): Promise<ExecuteResult> {
   const api = getEbusApi();
   try {
-    if (authenticationMethod === "email") {
-      return await api.executeAction({
-        executeRequest: { action, nonce: 0 },
-      });
-    }
-
-    // Execute the prepared action: the challenge covers the salts and object nonce the service filled in.
+    // The challenge covers the refs (object nonces), salt and deadline the
+    // service filled in, and the attribute salts in its action; send them all
+    // back unchanged. A custodial request sends them too, so a retry cannot run
+    // the action twice.
     const prepared = await api.prepareAction({
       prepareExecuteRequest: { action },
     });
-    // A service before the salted attribute payload returns no action; send ours then.
-    const preparedAction = prepared.action ?? action;
+    const signed = {
+      action: prepared.action,
+      refs: prepared.refs,
+      salt: prepared.salt,
+      deadline: prepared.deadline,
+    };
+
+    if (authenticationMethod === "email") {
+      return await api.executeAction({ executeRequest: signed });
+    }
 
     if (authenticationMethod === "passkey") {
       const assertion = await signActionWithPasskey(prepared.challenge);
       return await api.executeAction({
         executeRequest: {
-          action: preparedAction,
-          nonce: prepared.nonce,
+          ...signed,
           auth: {
             type: AuthBundleTypeEnum.Webauthn,
             challenge: prepared.challenge,
@@ -70,8 +74,7 @@ export async function executeInventoryAction(
       throw new Error("The wallet did not return a signature.");
     return await api.executeAction({
       executeRequest: {
-        action: preparedAction,
-        nonce: prepared.nonce,
+        ...signed,
         auth: {
           type: AuthBundleTypeEnum.PersonalSign,
           challenge: prepared.challenge,

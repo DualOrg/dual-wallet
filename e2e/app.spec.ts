@@ -80,7 +80,7 @@ test("inventory opens a complete object detail", async ({ page }) => {
   await page.getByRole("button", { name: "Show details" }).click();
   const details = page.getByRole("dialog");
   await expect(details.getByText("founder", { exact: false })).toBeVisible();
-  await expect(details.getByText("0xstatehash", { exact: true })).toBeVisible();
+  await expect(details.getByText("0xleaf", { exact: true })).toBeVisible();
   await details.getByRole("button", { name: "Close pass details" }).click();
 
   const actionsButton = page.getByRole("button", {
@@ -306,6 +306,13 @@ test("activity shows the wallet action timeline", async ({ page }) => {
   await expect(page.getByText("Mint membership", { exact: true })).toHaveCount(
     0,
   );
+  await page.getByRole("button", { name: /Transfer membership/ }).click();
+  await expect(details.getByText("V4 · Kernel", { exact: true })).toHaveCount(
+    2,
+  );
+  await expect(details.getByText("0xnewleaf", { exact: true })).toBeVisible();
+  await expect(details.getByText("Nonce", { exact: true })).toHaveCount(0);
+  await details.getByRole("button", { name: "Close activity details" }).click();
   await pagination.getByRole("button", { name: "Previous page" }).click();
   await expect(
     page.getByText("Mint membership", { exact: true }),

@@ -150,7 +150,10 @@ may also contain the available standard action names. Card contexts contain no
 owner, custom data, system data, content/state hashes, or actions. Every
 context omits generated DTO internals, credentials, signing material, and raw
 action payloads. Revision hashes used for host-side change detection remain
-internal and are never serialized to a card iframe.
+internal and are never serialized to a card iframe. For a protocol version 4
+object, the detail context's `content_hash` carries the object's
+`content_commitment` and `state_hash` carries its `leaf`, and the host compares
+those values to send `object.changed`; the field names stay protocol-v1.
 
 ## Capability matrix
 
