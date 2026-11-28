@@ -15,51 +15,79 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * The permission an action used, as the object stored it.
  * @export
- * @interface ActionBodyOneOf
+ * @interface BundlePermit
  */
-export interface ActionBodyOneOf {
+export interface BundlePermit {
     /**
      * 
      */
-    none: object;
+    actionType: number;
+    /**
+     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     */
+    commitment: string;
+    /**
+     * A 20-byte address as 0x and 40 lowercase hex digits.
+     */
+    recipient: string;
+    /**
+     * An unsigned 64-bit number as a decimal string.
+     */
+    nonce: string;
+    /**
+     * An unsigned 64-bit number as a decimal string.
+     */
+    deadline: string;
 }
 
 /**
- * Check if a given object implements the ActionBodyOneOf interface.
+ * Check if a given object implements the BundlePermit interface.
  */
-export function instanceOfActionBodyOneOf(value: object): value is ActionBodyOneOf {
-    if (!('none' in value) || value['none'] === undefined) return false;
+export function instanceOfBundlePermit(value: object): value is BundlePermit {
+    if ((!('actionType' in (value as Record<string, any>)) && !('action_type' in (value as Record<string, any>))) || ((value as Record<string, any>)['actionType'] === undefined && (value as Record<string, any>)['action_type'] === undefined)) return false;
+    if (!('commitment' in value) || value['commitment'] === undefined) return false;
+    if (!('recipient' in value) || value['recipient'] === undefined) return false;
+    if (!('nonce' in value) || value['nonce'] === undefined) return false;
+    if (!('deadline' in value) || value['deadline'] === undefined) return false;
     return true;
 }
 
-export function ActionBodyOneOfFromJSON(json: any): ActionBodyOneOf {
-    return ActionBodyOneOfFromJSONTyped(json, false);
+export function BundlePermitFromJSON(json: any): BundlePermit {
+    return BundlePermitFromJSONTyped(json, false);
 }
 
-export function ActionBodyOneOfFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionBodyOneOf {
+export function BundlePermitFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundlePermit {
     if (json == null) {
         return json;
     }
     return {
         
-        'none': json['none'],
+        'actionType': json['action_type'],
+        'commitment': json['commitment'],
+        'recipient': json['recipient'],
+        'nonce': json['nonce'],
+        'deadline': json['deadline'],
     };
 }
 
-export function ActionBodyOneOfToJSON(json: any): ActionBodyOneOf {
-    return ActionBodyOneOfToJSONTyped(json, false);
+export function BundlePermitToJSON(json: any): BundlePermit {
+    return BundlePermitToJSONTyped(json, false);
 }
 
-export function ActionBodyOneOfToJSONTyped(value?: ActionBodyOneOf | null, ignoreDiscriminator: boolean = false): any {
+export function BundlePermitToJSONTyped(value?: BundlePermit | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'none': value['none'],
+        'action_type': value['actionType'],
+        'commitment': value['commitment'],
+        'recipient': value['recipient'],
+        'nonce': value['nonce'],
+        'deadline': value['deadline'],
     };
 }
 

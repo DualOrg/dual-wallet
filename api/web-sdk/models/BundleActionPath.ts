@@ -15,79 +15,65 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * The action's place among the actions of its batch.
  * @export
- * @interface ActionAuth
+ * @interface BundleActionPath
  */
-export interface ActionAuth {
+export interface BundleActionPath {
     /**
-     * A 65-byte signature (r, s, v) as 0x and 130 lowercase hex digits.
+     * 
      */
-    signature: string;
+    index: number;
     /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     * 
      */
-    pubkeyX: string;
+    count: number;
     /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     * 
      */
-    pubkeyY: string;
-    /**
-     * Bytes of any length as 0x and lowercase hex; `0x` when empty.
-     */
-    authenticatorData: string;
-    /**
-     * Bytes of any length as 0x and lowercase hex; `0x` when empty.
-     */
-    clientDataJson: string;
+    siblings: Array<string>;
 }
 
 /**
- * Check if a given object implements the ActionAuth interface.
+ * Check if a given object implements the BundleActionPath interface.
  */
-export function instanceOfActionAuth(value: object): value is ActionAuth {
-    if (!('signature' in value) || value['signature'] === undefined) return false;
-    if ((!('pubkeyX' in (value as Record<string, any>)) && !('pubkey_x' in (value as Record<string, any>))) || ((value as Record<string, any>)['pubkeyX'] === undefined && (value as Record<string, any>)['pubkey_x'] === undefined)) return false;
-    if ((!('pubkeyY' in (value as Record<string, any>)) && !('pubkey_y' in (value as Record<string, any>))) || ((value as Record<string, any>)['pubkeyY'] === undefined && (value as Record<string, any>)['pubkey_y'] === undefined)) return false;
-    if ((!('authenticatorData' in (value as Record<string, any>)) && !('authenticator_data' in (value as Record<string, any>))) || ((value as Record<string, any>)['authenticatorData'] === undefined && (value as Record<string, any>)['authenticator_data'] === undefined)) return false;
-    if ((!('clientDataJson' in (value as Record<string, any>)) && !('client_data_json' in (value as Record<string, any>))) || ((value as Record<string, any>)['clientDataJson'] === undefined && (value as Record<string, any>)['client_data_json'] === undefined)) return false;
+export function instanceOfBundleActionPath(value: object): value is BundleActionPath {
+    if (!('index' in value) || value['index'] === undefined) return false;
+    if (!('count' in value) || value['count'] === undefined) return false;
+    if (!('siblings' in value) || value['siblings'] === undefined) return false;
     return true;
 }
 
-export function ActionAuthFromJSON(json: any): ActionAuth {
-    return ActionAuthFromJSONTyped(json, false);
+export function BundleActionPathFromJSON(json: any): BundleActionPath {
+    return BundleActionPathFromJSONTyped(json, false);
 }
 
-export function ActionAuthFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionAuth {
+export function BundleActionPathFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleActionPath {
     if (json == null) {
         return json;
     }
     return {
         
-        'signature': json['signature'],
-        'pubkeyX': json['pubkey_x'],
-        'pubkeyY': json['pubkey_y'],
-        'authenticatorData': json['authenticator_data'],
-        'clientDataJson': json['client_data_json'],
+        'index': json['index'],
+        'count': json['count'],
+        'siblings': json['siblings'],
     };
 }
 
-export function ActionAuthToJSON(json: any): ActionAuth {
-    return ActionAuthToJSONTyped(json, false);
+export function BundleActionPathToJSON(json: any): BundleActionPath {
+    return BundleActionPathToJSONTyped(json, false);
 }
 
-export function ActionAuthToJSONTyped(value?: ActionAuth | null, ignoreDiscriminator: boolean = false): any {
+export function BundleActionPathToJSONTyped(value?: BundleActionPath | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'signature': value['signature'],
-        'pubkey_x': value['pubkeyX'],
-        'pubkey_y': value['pubkeyY'],
-        'authenticator_data': value['authenticatorData'],
-        'client_data_json': value['clientDataJson'],
+        'index': value['index'],
+        'count': value['count'],
+        'siblings': value['siblings'],
     };
 }
 

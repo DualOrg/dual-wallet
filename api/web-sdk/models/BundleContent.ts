@@ -15,51 +15,86 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * An object's content as fingerprints. The texts themselves are not included.
  * @export
- * @interface ActionObjectsInnerStateOneOfExistingContentOneOf
+ * @interface BundleContent
  */
-export interface ActionObjectsInnerStateOneOfExistingContentOneOf {
+export interface BundleContent {
+    /**
+     * 
+     */
+    version: number;
+    /**
+     * The object's geohash, or null without a location.
+     */
+    location: string | null;
+    /**
+     * An unsigned 64-bit number as a decimal string.
+     */
+    whenCreated: string;
     /**
      * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
      */
-    commitment: string;
+    metadataHash: string;
+    /**
+     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     */
+    assetsHash: string;
+    /**
+     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     */
+    customHash: string;
 }
 
 /**
- * Check if a given object implements the ActionObjectsInnerStateOneOfExistingContentOneOf interface.
+ * Check if a given object implements the BundleContent interface.
  */
-export function instanceOfActionObjectsInnerStateOneOfExistingContentOneOf(value: object): value is ActionObjectsInnerStateOneOfExistingContentOneOf {
-    if (!('commitment' in value) || value['commitment'] === undefined) return false;
+export function instanceOfBundleContent(value: object): value is BundleContent {
+    if (!('version' in value) || value['version'] === undefined) return false;
+    if (!('location' in value) || value['location'] === undefined) return false;
+    if ((!('whenCreated' in (value as Record<string, any>)) && !('when_created' in (value as Record<string, any>))) || ((value as Record<string, any>)['whenCreated'] === undefined && (value as Record<string, any>)['when_created'] === undefined)) return false;
+    if ((!('metadataHash' in (value as Record<string, any>)) && !('metadata_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['metadataHash'] === undefined && (value as Record<string, any>)['metadata_hash'] === undefined)) return false;
+    if ((!('assetsHash' in (value as Record<string, any>)) && !('assets_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['assetsHash'] === undefined && (value as Record<string, any>)['assets_hash'] === undefined)) return false;
+    if ((!('customHash' in (value as Record<string, any>)) && !('custom_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['customHash'] === undefined && (value as Record<string, any>)['custom_hash'] === undefined)) return false;
     return true;
 }
 
-export function ActionObjectsInnerStateOneOfExistingContentOneOfFromJSON(json: any): ActionObjectsInnerStateOneOfExistingContentOneOf {
-    return ActionObjectsInnerStateOneOfExistingContentOneOfFromJSONTyped(json, false);
+export function BundleContentFromJSON(json: any): BundleContent {
+    return BundleContentFromJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateOneOfExistingContentOneOfFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionObjectsInnerStateOneOfExistingContentOneOf {
+export function BundleContentFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleContent {
     if (json == null) {
         return json;
     }
     return {
         
-        'commitment': json['commitment'],
+        'version': json['version'],
+        'location': json['location'],
+        'whenCreated': json['when_created'],
+        'metadataHash': json['metadata_hash'],
+        'assetsHash': json['assets_hash'],
+        'customHash': json['custom_hash'],
     };
 }
 
-export function ActionObjectsInnerStateOneOfExistingContentOneOfToJSON(json: any): ActionObjectsInnerStateOneOfExistingContentOneOf {
-    return ActionObjectsInnerStateOneOfExistingContentOneOfToJSONTyped(json, false);
+export function BundleContentToJSON(json: any): BundleContent {
+    return BundleContentToJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateOneOfExistingContentOneOfToJSONTyped(value?: ActionObjectsInnerStateOneOfExistingContentOneOf | null, ignoreDiscriminator: boolean = false): any {
+export function BundleContentToJSONTyped(value?: BundleContent | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commitment': value['commitment'],
+        'version': value['version'],
+        'location': value['location'],
+        'when_created': value['whenCreated'],
+        'metadata_hash': value['metadataHash'],
+        'assets_hash': value['assetsHash'],
+        'custom_hash': value['customHash'],
     };
 }
 

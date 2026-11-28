@@ -15,86 +15,96 @@
 
 import { mapValues } from '../runtime';
 /**
- * An object's content as fingerprints. The texts themselves are not included.
+ * What a permit action signed, with the texts exactly as they were sent: the
+ * issue or the revoke of a permission. The secret itself is never included,
+ * only its fingerprint.
+ * 
  * @export
- * @interface Content
+ * @interface BundlePermitIssue
  */
-export interface Content {
+export interface BundlePermitIssue {
     /**
      * 
      */
-    version: number;
+    id: string;
     /**
-     * The object's geohash, or null without a location.
+     * 
      */
-    location: string | null;
+    scope: string;
+    /**
+     * 
+     */
+    commitment: string;
+    /**
+     * 
+     */
+    recipient: string;
     /**
      * An unsigned 64-bit number as a decimal string.
      */
-    whenCreated: string;
+    nonce: string;
     /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     * 
      */
-    metadataHash: string;
+    deadline: string;
     /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     * 
      */
-    assetsHash: string;
-    /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
-     */
-    customHash: string;
+    revoke: boolean;
 }
 
 /**
- * Check if a given object implements the Content interface.
+ * Check if a given object implements the BundlePermitIssue interface.
  */
-export function instanceOfContent(value: object): value is Content {
-    if (!('version' in value) || value['version'] === undefined) return false;
-    if (!('location' in value) || value['location'] === undefined) return false;
-    if ((!('whenCreated' in (value as Record<string, any>)) && !('when_created' in (value as Record<string, any>))) || ((value as Record<string, any>)['whenCreated'] === undefined && (value as Record<string, any>)['when_created'] === undefined)) return false;
-    if ((!('metadataHash' in (value as Record<string, any>)) && !('metadata_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['metadataHash'] === undefined && (value as Record<string, any>)['metadata_hash'] === undefined)) return false;
-    if ((!('assetsHash' in (value as Record<string, any>)) && !('assets_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['assetsHash'] === undefined && (value as Record<string, any>)['assets_hash'] === undefined)) return false;
-    if ((!('customHash' in (value as Record<string, any>)) && !('custom_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['customHash'] === undefined && (value as Record<string, any>)['custom_hash'] === undefined)) return false;
+export function instanceOfBundlePermitIssue(value: object): value is BundlePermitIssue {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('scope' in value) || value['scope'] === undefined) return false;
+    if (!('commitment' in value) || value['commitment'] === undefined) return false;
+    if (!('recipient' in value) || value['recipient'] === undefined) return false;
+    if (!('nonce' in value) || value['nonce'] === undefined) return false;
+    if (!('deadline' in value) || value['deadline'] === undefined) return false;
+    if (!('revoke' in value) || value['revoke'] === undefined) return false;
     return true;
 }
 
-export function ContentFromJSON(json: any): Content {
-    return ContentFromJSONTyped(json, false);
+export function BundlePermitIssueFromJSON(json: any): BundlePermitIssue {
+    return BundlePermitIssueFromJSONTyped(json, false);
 }
 
-export function ContentFromJSONTyped(json: any, ignoreDiscriminator: boolean): Content {
+export function BundlePermitIssueFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundlePermitIssue {
     if (json == null) {
         return json;
     }
     return {
         
-        'version': json['version'],
-        'location': json['location'],
-        'whenCreated': json['when_created'],
-        'metadataHash': json['metadata_hash'],
-        'assetsHash': json['assets_hash'],
-        'customHash': json['custom_hash'],
+        'id': json['id'],
+        'scope': json['scope'],
+        'commitment': json['commitment'],
+        'recipient': json['recipient'],
+        'nonce': json['nonce'],
+        'deadline': json['deadline'],
+        'revoke': json['revoke'],
     };
 }
 
-export function ContentToJSON(json: any): Content {
-    return ContentToJSONTyped(json, false);
+export function BundlePermitIssueToJSON(json: any): BundlePermitIssue {
+    return BundlePermitIssueToJSONTyped(json, false);
 }
 
-export function ContentToJSONTyped(value?: Content | null, ignoreDiscriminator: boolean = false): any {
+export function BundlePermitIssueToJSONTyped(value?: BundlePermitIssue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'version': value['version'],
-        'location': value['location'],
-        'when_created': value['whenCreated'],
-        'metadata_hash': value['metadataHash'],
-        'assets_hash': value['assetsHash'],
-        'custom_hash': value['customHash'],
+        'id': value['id'],
+        'scope': value['scope'],
+        'commitment': value['commitment'],
+        'recipient': value['recipient'],
+        'nonce': value['nonce'],
+        'deadline': value['deadline'],
+        'revoke': value['revoke'],
     };
 }
 

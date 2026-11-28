@@ -14,59 +14,188 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BundleAuthWitness } from './BundleAuthWitness';
+import {
+    BundleAuthWitnessFromJSON,
+    BundleAuthWitnessFromJSONTyped,
+    BundleAuthWitnessToJSON,
+    BundleAuthWitnessToJSONTyped,
+} from './BundleAuthWitness';
+import type { BundleObjectInput } from './BundleObjectInput';
+import {
+    BundleObjectInputFromJSON,
+    BundleObjectInputFromJSONTyped,
+    BundleObjectInputToJSON,
+    BundleObjectInputToJSONTyped,
+} from './BundleObjectInput';
+import type { BundlePermit } from './BundlePermit';
+import {
+    BundlePermitFromJSON,
+    BundlePermitFromJSONTyped,
+    BundlePermitToJSON,
+    BundlePermitToJSONTyped,
+} from './BundlePermit';
+import type { BundleActionParams } from './BundleActionParams';
+import {
+    BundleActionParamsFromJSON,
+    BundleActionParamsFromJSONTyped,
+    BundleActionParamsToJSON,
+    BundleActionParamsToJSONTyped,
+} from './BundleActionParams';
+import type { BundleActionBody } from './BundleActionBody';
+import {
+    BundleActionBodyFromJSON,
+    BundleActionBodyFromJSONTyped,
+    BundleActionBodyToJSON,
+    BundleActionBodyToJSONTyped,
+} from './BundleActionBody';
+
 /**
+ * One signed action, as the proof of its batch received it: the signature,
+ * what it signed, and every object it named as it was before the action.
  * 
  * @export
- * @interface ActionBodyOneOf3Remote
+ * @interface BundleActionInput
  */
-export interface ActionBodyOneOf3Remote {
+export interface BundleActionInput {
     /**
      * 
      */
-    burn: boolean;
+    version: number;
+    /**
+     * A 12-byte identifier as 0x and 24 lowercase hex digits.
+     */
+    id: string;
+    /**
+     * 
+     */
+    actionType: number;
+    /**
+     * A 20-byte address as 0x and 40 lowercase hex digits.
+     */
+    account: string;
+    /**
+     * A 20-byte address as 0x and 40 lowercase hex digits.
+     */
+    controller: string;
+    /**
+     * 
+     */
+    authType: number;
+    /**
+     * 
+     */
+    editor: number;
+    /**
+     * 
+     */
+    permit: BundlePermit | null;
+    /**
+     * 
+     */
+    params: BundleActionParams;
     /**
      * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
      */
-    customHash: string;
+    salt: string;
+    /**
+     * An unsigned 64-bit number as a decimal string.
+     */
+    deadline: string;
+    /**
+     * 
+     */
+    auth: BundleAuthWitness;
+    /**
+     * 
+     */
+    objects: Array<BundleObjectInput>;
+    /**
+     * What only some action types carry. Exactly one of the fields is set.
+     */
+    body: BundleActionBody;
+    /**
+     * An unsigned 64-bit number as a decimal string.
+     */
+    whenCreated: string;
 }
 
 /**
- * Check if a given object implements the ActionBodyOneOf3Remote interface.
+ * Check if a given object implements the BundleActionInput interface.
  */
-export function instanceOfActionBodyOneOf3Remote(value: object): value is ActionBodyOneOf3Remote {
-    if (!('burn' in value) || value['burn'] === undefined) return false;
-    if ((!('customHash' in (value as Record<string, any>)) && !('custom_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['customHash'] === undefined && (value as Record<string, any>)['custom_hash'] === undefined)) return false;
+export function instanceOfBundleActionInput(value: object): value is BundleActionInput {
+    if (!('version' in value) || value['version'] === undefined) return false;
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if ((!('actionType' in (value as Record<string, any>)) && !('action_type' in (value as Record<string, any>))) || ((value as Record<string, any>)['actionType'] === undefined && (value as Record<string, any>)['action_type'] === undefined)) return false;
+    if (!('account' in value) || value['account'] === undefined) return false;
+    if (!('controller' in value) || value['controller'] === undefined) return false;
+    if ((!('authType' in (value as Record<string, any>)) && !('auth_type' in (value as Record<string, any>))) || ((value as Record<string, any>)['authType'] === undefined && (value as Record<string, any>)['auth_type'] === undefined)) return false;
+    if (!('editor' in value) || value['editor'] === undefined) return false;
+    if (!('permit' in value) || value['permit'] === undefined) return false;
+    if (!('params' in value) || value['params'] === undefined) return false;
+    if (!('salt' in value) || value['salt'] === undefined) return false;
+    if (!('deadline' in value) || value['deadline'] === undefined) return false;
+    if (!('auth' in value) || value['auth'] === undefined) return false;
+    if (!('objects' in value) || value['objects'] === undefined) return false;
+    if (!('body' in value) || value['body'] === undefined) return false;
+    if ((!('whenCreated' in (value as Record<string, any>)) && !('when_created' in (value as Record<string, any>))) || ((value as Record<string, any>)['whenCreated'] === undefined && (value as Record<string, any>)['when_created'] === undefined)) return false;
     return true;
 }
 
-export function ActionBodyOneOf3RemoteFromJSON(json: any): ActionBodyOneOf3Remote {
-    return ActionBodyOneOf3RemoteFromJSONTyped(json, false);
+export function BundleActionInputFromJSON(json: any): BundleActionInput {
+    return BundleActionInputFromJSONTyped(json, false);
 }
 
-export function ActionBodyOneOf3RemoteFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionBodyOneOf3Remote {
+export function BundleActionInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleActionInput {
     if (json == null) {
         return json;
     }
     return {
         
-        'burn': json['burn'],
-        'customHash': json['custom_hash'],
+        'version': json['version'],
+        'id': json['id'],
+        'actionType': json['action_type'],
+        'account': json['account'],
+        'controller': json['controller'],
+        'authType': json['auth_type'],
+        'editor': json['editor'],
+        'permit': BundlePermitFromJSON(json['permit']),
+        'params': BundleActionParamsFromJSON(json['params']),
+        'salt': json['salt'],
+        'deadline': json['deadline'],
+        'auth': BundleAuthWitnessFromJSON(json['auth']),
+        'objects': ((json['objects'] as Array<any>).map(BundleObjectInputFromJSON)),
+        'body': BundleActionBodyFromJSON(json['body']),
+        'whenCreated': json['when_created'],
     };
 }
 
-export function ActionBodyOneOf3RemoteToJSON(json: any): ActionBodyOneOf3Remote {
-    return ActionBodyOneOf3RemoteToJSONTyped(json, false);
+export function BundleActionInputToJSON(json: any): BundleActionInput {
+    return BundleActionInputToJSONTyped(json, false);
 }
 
-export function ActionBodyOneOf3RemoteToJSONTyped(value?: ActionBodyOneOf3Remote | null, ignoreDiscriminator: boolean = false): any {
+export function BundleActionInputToJSONTyped(value?: BundleActionInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'burn': value['burn'],
-        'custom_hash': value['customHash'],
+        'version': value['version'],
+        'id': value['id'],
+        'action_type': value['actionType'],
+        'account': value['account'],
+        'controller': value['controller'],
+        'auth_type': value['authType'],
+        'editor': value['editor'],
+        'permit': BundlePermitToJSON(value['permit']),
+        'params': BundleActionParamsToJSON(value['params']),
+        'salt': value['salt'],
+        'deadline': value['deadline'],
+        'auth': BundleAuthWitnessToJSON(value['auth']),
+        'objects': ((value['objects'] as Array<any>).map(BundleObjectInputToJSON)),
+        'body': BundleActionBodyToJSON(value['body']),
+        'when_created': value['whenCreated'],
     };
 }
 

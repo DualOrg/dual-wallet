@@ -14,67 +14,59 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ActionObjectsInnerState } from './ActionObjectsInnerState';
-import {
-    ActionObjectsInnerStateFromJSON,
-    ActionObjectsInnerStateFromJSONTyped,
-    ActionObjectsInnerStateToJSON,
-    ActionObjectsInnerStateToJSONTyped,
-} from './ActionObjectsInnerState';
-
 /**
  * 
  * @export
- * @interface ActionObjectsInner
+ * @interface BundleBodyRemote
  */
-export interface ActionObjectsInner {
-    /**
-     * A 12-byte identifier as 0x and 24 lowercase hex digits.
-     */
-    id: string;
+export interface BundleBodyRemote {
     /**
      * 
      */
-    state: ActionObjectsInnerState;
+    burn: boolean;
+    /**
+     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     */
+    customHash: string;
 }
 
 /**
- * Check if a given object implements the ActionObjectsInner interface.
+ * Check if a given object implements the BundleBodyRemote interface.
  */
-export function instanceOfActionObjectsInner(value: object): value is ActionObjectsInner {
-    if (!('id' in value) || value['id'] === undefined) return false;
-    if (!('state' in value) || value['state'] === undefined) return false;
+export function instanceOfBundleBodyRemote(value: object): value is BundleBodyRemote {
+    if (!('burn' in value) || value['burn'] === undefined) return false;
+    if ((!('customHash' in (value as Record<string, any>)) && !('custom_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['customHash'] === undefined && (value as Record<string, any>)['custom_hash'] === undefined)) return false;
     return true;
 }
 
-export function ActionObjectsInnerFromJSON(json: any): ActionObjectsInner {
-    return ActionObjectsInnerFromJSONTyped(json, false);
+export function BundleBodyRemoteFromJSON(json: any): BundleBodyRemote {
+    return BundleBodyRemoteFromJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionObjectsInner {
+export function BundleBodyRemoteFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleBodyRemote {
     if (json == null) {
         return json;
     }
     return {
         
-        'id': json['id'],
-        'state': ActionObjectsInnerStateFromJSON(json['state']),
+        'burn': json['burn'],
+        'customHash': json['custom_hash'],
     };
 }
 
-export function ActionObjectsInnerToJSON(json: any): ActionObjectsInner {
-    return ActionObjectsInnerToJSONTyped(json, false);
+export function BundleBodyRemoteToJSON(json: any): BundleBodyRemote {
+    return BundleBodyRemoteToJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerToJSONTyped(value?: ActionObjectsInner | null, ignoreDiscriminator: boolean = false): any {
+export function BundleBodyRemoteToJSONTyped(value?: BundleBodyRemote | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'id': value['id'],
-        'state': ActionObjectsInnerStateToJSON(value['state']),
+        'burn': value['burn'],
+        'custom_hash': value['customHash'],
     };
 }
 

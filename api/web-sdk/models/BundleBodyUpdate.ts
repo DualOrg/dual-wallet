@@ -14,60 +14,52 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ActionBodyOneOf2Drop } from './ActionBodyOneOf2Drop';
-import {
-    ActionBodyOneOf2DropFromJSON,
-    ActionBodyOneOf2DropFromJSONTyped,
-    ActionBodyOneOf2DropToJSON,
-    ActionBodyOneOf2DropToJSONTyped,
-} from './ActionBodyOneOf2Drop';
-
 /**
  * 
  * @export
- * @interface ActionBodyOneOf2
+ * @interface BundleBodyUpdate
  */
-export interface ActionBodyOneOf2 {
+export interface BundleBodyUpdate {
     /**
-     * 
+     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
      */
-    drop: ActionBodyOneOf2Drop;
+    customHash: string;
 }
 
 /**
- * Check if a given object implements the ActionBodyOneOf2 interface.
+ * Check if a given object implements the BundleBodyUpdate interface.
  */
-export function instanceOfActionBodyOneOf2(value: object): value is ActionBodyOneOf2 {
-    if (!('drop' in value) || value['drop'] === undefined) return false;
+export function instanceOfBundleBodyUpdate(value: object): value is BundleBodyUpdate {
+    if ((!('customHash' in (value as Record<string, any>)) && !('custom_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['customHash'] === undefined && (value as Record<string, any>)['custom_hash'] === undefined)) return false;
     return true;
 }
 
-export function ActionBodyOneOf2FromJSON(json: any): ActionBodyOneOf2 {
-    return ActionBodyOneOf2FromJSONTyped(json, false);
+export function BundleBodyUpdateFromJSON(json: any): BundleBodyUpdate {
+    return BundleBodyUpdateFromJSONTyped(json, false);
 }
 
-export function ActionBodyOneOf2FromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionBodyOneOf2 {
+export function BundleBodyUpdateFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleBodyUpdate {
     if (json == null) {
         return json;
     }
     return {
         
-        'drop': ActionBodyOneOf2DropFromJSON(json['drop']),
+        'customHash': json['custom_hash'],
     };
 }
 
-export function ActionBodyOneOf2ToJSON(json: any): ActionBodyOneOf2 {
-    return ActionBodyOneOf2ToJSONTyped(json, false);
+export function BundleBodyUpdateToJSON(json: any): BundleBodyUpdate {
+    return BundleBodyUpdateToJSONTyped(json, false);
 }
 
-export function ActionBodyOneOf2ToJSONTyped(value?: ActionBodyOneOf2 | null, ignoreDiscriminator: boolean = false): any {
+export function BundleBodyUpdateToJSONTyped(value?: BundleBodyUpdate | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'drop': ActionBodyOneOf2DropToJSON(value['drop']),
+        'custom_hash': value['customHash'],
     };
 }
 

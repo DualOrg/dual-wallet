@@ -15,79 +15,58 @@
 
 import { mapValues } from '../runtime';
 /**
- * The permission an action used, as the object stored it.
+ * 
  * @export
- * @interface Permit2
+ * @interface BundleBodyDrop
  */
-export interface Permit2 {
+export interface BundleBodyDrop {
     /**
-     * 
+     * A signed 64-bit number as a decimal string.
      */
-    actionType: number;
+    latE6: string;
     /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     * A signed 64-bit number as a decimal string.
      */
-    commitment: string;
-    /**
-     * A 20-byte address as 0x and 40 lowercase hex digits.
-     */
-    recipient: string;
-    /**
-     * An unsigned 64-bit number as a decimal string.
-     */
-    nonce: string;
-    /**
-     * An unsigned 64-bit number as a decimal string.
-     */
-    deadline: string;
+    lonE6: string;
 }
 
 /**
- * Check if a given object implements the Permit2 interface.
+ * Check if a given object implements the BundleBodyDrop interface.
  */
-export function instanceOfPermit2(value: object): value is Permit2 {
-    if ((!('actionType' in (value as Record<string, any>)) && !('action_type' in (value as Record<string, any>))) || ((value as Record<string, any>)['actionType'] === undefined && (value as Record<string, any>)['action_type'] === undefined)) return false;
-    if (!('commitment' in value) || value['commitment'] === undefined) return false;
-    if (!('recipient' in value) || value['recipient'] === undefined) return false;
-    if (!('nonce' in value) || value['nonce'] === undefined) return false;
-    if (!('deadline' in value) || value['deadline'] === undefined) return false;
+export function instanceOfBundleBodyDrop(value: object): value is BundleBodyDrop {
+    if ((!('latE6' in (value as Record<string, any>)) && !('lat_e6' in (value as Record<string, any>))) || ((value as Record<string, any>)['latE6'] === undefined && (value as Record<string, any>)['lat_e6'] === undefined)) return false;
+    if ((!('lonE6' in (value as Record<string, any>)) && !('lon_e6' in (value as Record<string, any>))) || ((value as Record<string, any>)['lonE6'] === undefined && (value as Record<string, any>)['lon_e6'] === undefined)) return false;
     return true;
 }
 
-export function Permit2FromJSON(json: any): Permit2 {
-    return Permit2FromJSONTyped(json, false);
+export function BundleBodyDropFromJSON(json: any): BundleBodyDrop {
+    return BundleBodyDropFromJSONTyped(json, false);
 }
 
-export function Permit2FromJSONTyped(json: any, ignoreDiscriminator: boolean): Permit2 {
+export function BundleBodyDropFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleBodyDrop {
     if (json == null) {
         return json;
     }
     return {
         
-        'actionType': json['action_type'],
-        'commitment': json['commitment'],
-        'recipient': json['recipient'],
-        'nonce': json['nonce'],
-        'deadline': json['deadline'],
+        'latE6': json['lat_e6'],
+        'lonE6': json['lon_e6'],
     };
 }
 
-export function Permit2ToJSON(json: any): Permit2 {
-    return Permit2ToJSONTyped(json, false);
+export function BundleBodyDropToJSON(json: any): BundleBodyDrop {
+    return BundleBodyDropToJSONTyped(json, false);
 }
 
-export function Permit2ToJSONTyped(value?: Permit2 | null, ignoreDiscriminator: boolean = false): any {
+export function BundleBodyDropToJSONTyped(value?: BundleBodyDrop | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'action_type': value['actionType'],
-        'commitment': value['commitment'],
-        'recipient': value['recipient'],
-        'nonce': value['nonce'],
-        'deadline': value['deadline'],
+        'lat_e6': value['latE6'],
+        'lon_e6': value['lonE6'],
     };
 }
 

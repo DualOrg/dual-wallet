@@ -14,60 +14,87 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ActionBodyOneOf3Remote } from './ActionBodyOneOf3Remote';
-import {
-    ActionBodyOneOf3RemoteFromJSON,
-    ActionBodyOneOf3RemoteFromJSONTyped,
-    ActionBodyOneOf3RemoteToJSON,
-    ActionBodyOneOf3RemoteToJSONTyped,
-} from './ActionBodyOneOf3Remote';
-
 /**
- * 
+ * An object as its fingerprint commits it.
  * @export
- * @interface ActionBodyOneOf3
+ * @interface BundleObject
  */
-export interface ActionBodyOneOf3 {
+export interface BundleObject {
     /**
-     * 
+     * A 12-byte identifier as 0x and 24 lowercase hex digits.
      */
-    remote: ActionBodyOneOf3Remote;
+    id: string;
+    /**
+     * A 20-byte address as 0x and 40 lowercase hex digits.
+     */
+    owner: string;
+    /**
+     * An unsigned 64-bit number as a decimal string.
+     */
+    nonce: string;
+    /**
+     * A 12-byte identifier as 0x and 24 lowercase hex digits.
+     */
+    templateId: string;
+    /**
+     * Flag bits; 2 marks a deleted object.
+     */
+    flags: number;
+    /**
+     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     */
+    contentCommitment: string;
 }
 
 /**
- * Check if a given object implements the ActionBodyOneOf3 interface.
+ * Check if a given object implements the BundleObject interface.
  */
-export function instanceOfActionBodyOneOf3(value: object): value is ActionBodyOneOf3 {
-    if (!('remote' in value) || value['remote'] === undefined) return false;
+export function instanceOfBundleObject(value: object): value is BundleObject {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('owner' in value) || value['owner'] === undefined) return false;
+    if (!('nonce' in value) || value['nonce'] === undefined) return false;
+    if ((!('templateId' in (value as Record<string, any>)) && !('template_id' in (value as Record<string, any>))) || ((value as Record<string, any>)['templateId'] === undefined && (value as Record<string, any>)['template_id'] === undefined)) return false;
+    if (!('flags' in value) || value['flags'] === undefined) return false;
+    if ((!('contentCommitment' in (value as Record<string, any>)) && !('content_commitment' in (value as Record<string, any>))) || ((value as Record<string, any>)['contentCommitment'] === undefined && (value as Record<string, any>)['content_commitment'] === undefined)) return false;
     return true;
 }
 
-export function ActionBodyOneOf3FromJSON(json: any): ActionBodyOneOf3 {
-    return ActionBodyOneOf3FromJSONTyped(json, false);
+export function BundleObjectFromJSON(json: any): BundleObject {
+    return BundleObjectFromJSONTyped(json, false);
 }
 
-export function ActionBodyOneOf3FromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionBodyOneOf3 {
+export function BundleObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleObject {
     if (json == null) {
         return json;
     }
     return {
         
-        'remote': ActionBodyOneOf3RemoteFromJSON(json['remote']),
+        'id': json['id'],
+        'owner': json['owner'],
+        'nonce': json['nonce'],
+        'templateId': json['template_id'],
+        'flags': json['flags'],
+        'contentCommitment': json['content_commitment'],
     };
 }
 
-export function ActionBodyOneOf3ToJSON(json: any): ActionBodyOneOf3 {
-    return ActionBodyOneOf3ToJSONTyped(json, false);
+export function BundleObjectToJSON(json: any): BundleObject {
+    return BundleObjectToJSONTyped(json, false);
 }
 
-export function ActionBodyOneOf3ToJSONTyped(value?: ActionBodyOneOf3 | null, ignoreDiscriminator: boolean = false): any {
+export function BundleObjectToJSONTyped(value?: BundleObject | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'remote': ActionBodyOneOf3RemoteToJSON(value['remote']),
+        'id': value['id'],
+        'owner': value['owner'],
+        'nonce': value['nonce'],
+        'template_id': value['templateId'],
+        'flags': value['flags'],
+        'content_commitment': value['contentCommitment'],
     };
 }
 

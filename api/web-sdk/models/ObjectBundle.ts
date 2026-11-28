@@ -14,27 +14,34 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ObjectBundleActionsInner } from './ObjectBundleActionsInner';
+import type { BundleObject } from './BundleObject';
 import {
-    ObjectBundleActionsInnerFromJSON,
-    ObjectBundleActionsInnerFromJSONTyped,
-    ObjectBundleActionsInnerToJSON,
-    ObjectBundleActionsInnerToJSONTyped,
-} from './ObjectBundleActionsInner';
-import type { ObjectBundleGenesis } from './ObjectBundleGenesis';
+    BundleObjectFromJSON,
+    BundleObjectFromJSONTyped,
+    BundleObjectToJSON,
+    BundleObjectToJSONTyped,
+} from './BundleObject';
+import type { BundleAction } from './BundleAction';
 import {
-    ObjectBundleGenesisFromJSON,
-    ObjectBundleGenesisFromJSONTyped,
-    ObjectBundleGenesisToJSON,
-    ObjectBundleGenesisToJSONTyped,
-} from './ObjectBundleGenesis';
-import type { Commitment } from './Commitment';
+    BundleActionFromJSON,
+    BundleActionFromJSONTyped,
+    BundleActionToJSON,
+    BundleActionToJSONTyped,
+} from './BundleAction';
+import type { BundleBatchCommitment } from './BundleBatchCommitment';
 import {
-    CommitmentFromJSON,
-    CommitmentFromJSONTyped,
-    CommitmentToJSON,
-    CommitmentToJSONTyped,
-} from './Commitment';
+    BundleBatchCommitmentFromJSON,
+    BundleBatchCommitmentFromJSONTyped,
+    BundleBatchCommitmentToJSON,
+    BundleBatchCommitmentToJSONTyped,
+} from './BundleBatchCommitment';
+import type { BundleGenesisProof } from './BundleGenesisProof';
+import {
+    BundleGenesisProofFromJSON,
+    BundleGenesisProofFromJSONTyped,
+    BundleGenesisProofToJSON,
+    BundleGenesisProofToJSONTyped,
+} from './BundleGenesisProof';
 
 /**
  * Everything needed to check one object's full history yourself, without
@@ -55,26 +62,29 @@ export interface ObjectBundle {
      */
     id: string;
     /**
+     * For an object that existed before version 4 took effect: the object as
+     * version 4 started it, and its place in that starting state. Null for an
+     * object created later.
      * 
      */
-    genesis: ObjectBundleGenesis | null;
+    genesis: BundleGenesisProof | null;
     /**
      * Every action that named the object, oldest first, up to the latest
      * finalized batch.
      * 
      */
-    actions: Array<ObjectBundleActionsInner>;
+    actions: Array<BundleAction>;
     /**
      * The commitments of the batches the actions are in, of the batch where
      * version 4 started (with `genesis`), and of the latest finalized batch,
      * oldest first. The last one is the latest finalized batch.
      * 
      */
-    batches: Array<Commitment>;
+    batches: Array<BundleBatchCommitment>;
     /**
      * 
      */
-    current: object;
+    current: BundleObject;
     /**
      * The object's place in the state of the latest finalized batch.
      */
@@ -105,10 +115,10 @@ export function ObjectBundleFromJSONTyped(json: any, ignoreDiscriminator: boolea
     return {
         
         'id': json['id'],
-        'genesis': ObjectBundleGenesisFromJSON(json['genesis']),
-        'actions': ((json['actions'] as Array<any>).map(ObjectBundleActionsInnerFromJSON)),
-        'batches': ((json['batches'] as Array<any>).map(CommitmentFromJSON)),
-        'current': json['current'],
+        'genesis': BundleGenesisProofFromJSON(json['genesis']),
+        'actions': ((json['actions'] as Array<any>).map(BundleActionFromJSON)),
+        'batches': ((json['batches'] as Array<any>).map(BundleBatchCommitmentFromJSON)),
+        'current': BundleObjectFromJSON(json['current']),
         'currentProof': json['current_proof'],
     };
 }
@@ -125,10 +135,10 @@ export function ObjectBundleToJSONTyped(value?: ObjectBundle | null, ignoreDiscr
     return {
         
         'id': value['id'],
-        'genesis': ObjectBundleGenesisToJSON(value['genesis']),
-        'actions': ((value['actions'] as Array<any>).map(ObjectBundleActionsInnerToJSON)),
-        'batches': ((value['batches'] as Array<any>).map(CommitmentToJSON)),
-        'current': value['current'],
+        'genesis': BundleGenesisProofToJSON(value['genesis']),
+        'actions': ((value['actions'] as Array<any>).map(BundleActionToJSON)),
+        'batches': ((value['batches'] as Array<any>).map(BundleBatchCommitmentToJSON)),
+        'current': BundleObjectToJSON(value['current']),
         'current_proof': value['currentProof'],
     };
 }

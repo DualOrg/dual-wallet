@@ -17,56 +17,49 @@ import { mapValues } from '../runtime';
 /**
  * 
  * @export
- * @interface ActionBodyOneOf2Drop
+ * @interface BundleActionBodyNone
  */
-export interface ActionBodyOneOf2Drop {
+export interface BundleActionBodyNone {
     /**
-     * A signed 64-bit number as a decimal string.
+     * 
      */
-    latE6: string;
-    /**
-     * A signed 64-bit number as a decimal string.
-     */
-    lonE6: string;
+    none: object;
 }
 
 /**
- * Check if a given object implements the ActionBodyOneOf2Drop interface.
+ * Check if a given object implements the BundleActionBodyNone interface.
  */
-export function instanceOfActionBodyOneOf2Drop(value: object): value is ActionBodyOneOf2Drop {
-    if ((!('latE6' in (value as Record<string, any>)) && !('lat_e6' in (value as Record<string, any>))) || ((value as Record<string, any>)['latE6'] === undefined && (value as Record<string, any>)['lat_e6'] === undefined)) return false;
-    if ((!('lonE6' in (value as Record<string, any>)) && !('lon_e6' in (value as Record<string, any>))) || ((value as Record<string, any>)['lonE6'] === undefined && (value as Record<string, any>)['lon_e6'] === undefined)) return false;
+export function instanceOfBundleActionBodyNone(value: object): value is BundleActionBodyNone {
+    if (!('none' in value) || value['none'] === undefined) return false;
     return true;
 }
 
-export function ActionBodyOneOf2DropFromJSON(json: any): ActionBodyOneOf2Drop {
-    return ActionBodyOneOf2DropFromJSONTyped(json, false);
+export function BundleActionBodyNoneFromJSON(json: any): BundleActionBodyNone {
+    return BundleActionBodyNoneFromJSONTyped(json, false);
 }
 
-export function ActionBodyOneOf2DropFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionBodyOneOf2Drop {
+export function BundleActionBodyNoneFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleActionBodyNone {
     if (json == null) {
         return json;
     }
     return {
         
-        'latE6': json['lat_e6'],
-        'lonE6': json['lon_e6'],
+        'none': json['none'],
     };
 }
 
-export function ActionBodyOneOf2DropToJSON(json: any): ActionBodyOneOf2Drop {
-    return ActionBodyOneOf2DropToJSONTyped(json, false);
+export function BundleActionBodyNoneToJSON(json: any): BundleActionBodyNone {
+    return BundleActionBodyNoneToJSONTyped(json, false);
 }
 
-export function ActionBodyOneOf2DropToJSONTyped(value?: ActionBodyOneOf2Drop | null, ignoreDiscriminator: boolean = false): any {
+export function BundleActionBodyNoneToJSONTyped(value?: BundleActionBodyNone | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'lat_e6': value['latE6'],
-        'lon_e6': value['lonE6'],
+        'none': value['none'],
     };
 }
 

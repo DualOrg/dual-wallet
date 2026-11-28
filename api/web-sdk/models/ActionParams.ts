@@ -15,47 +15,45 @@
 
 import { mapValues } from '../runtime';
 /**
+ * The details the action was run with.
  * 
  * @export
  * @interface ActionParams
  */
 export interface ActionParams {
     /**
-     * A 12-byte identifier as 0x and 24 lowercase hex digits.
+     * Object acted on, for actions that target one object.
      */
-    id: string;
+    id?: string;
     /**
-     * A 12-byte identifier as 0x and 24 lowercase hex digits.
+     * Template used by actions such as `mint` and `redeem`.
      */
-    templateId: string;
+    templateId?: string;
     /**
+     * Number of objects requested by a `mint` action.
+     */
+    num?: number;
+    /**
+     * Recipient address used by `mint` or `transfer`.
+     */
+    to?: string;
+    /**
+     * Permit secret presented with the action, when a permit was used. The
+     * action has already changed the object's nonce, so this value cannot
+     * authorize another action.
      * 
      */
-    num: number;
+    permitSecret?: string;
     /**
-     * A 20-byte address as 0x and 40 lowercase hex digits.
+     * Fingerprint of action data that was signed separately from this record.
      */
-    to: string;
-    /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
-     */
-    dataHash: string;
-    /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
-     */
-    permitSecretHash: string;
+    dataHash?: string;
 }
 
 /**
  * Check if a given object implements the ActionParams interface.
  */
 export function instanceOfActionParams(value: object): value is ActionParams {
-    if (!('id' in value) || value['id'] === undefined) return false;
-    if ((!('templateId' in (value as Record<string, any>)) && !('template_id' in (value as Record<string, any>))) || ((value as Record<string, any>)['templateId'] === undefined && (value as Record<string, any>)['template_id'] === undefined)) return false;
-    if (!('num' in value) || value['num'] === undefined) return false;
-    if (!('to' in value) || value['to'] === undefined) return false;
-    if ((!('dataHash' in (value as Record<string, any>)) && !('data_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['dataHash'] === undefined && (value as Record<string, any>)['data_hash'] === undefined)) return false;
-    if ((!('permitSecretHash' in (value as Record<string, any>)) && !('permit_secret_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['permitSecretHash'] === undefined && (value as Record<string, any>)['permit_secret_hash'] === undefined)) return false;
     return true;
 }
 
@@ -69,12 +67,12 @@ export function ActionParamsFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
-        'id': json['id'],
-        'templateId': json['template_id'],
-        'num': json['num'],
-        'to': json['to'],
-        'dataHash': json['data_hash'],
-        'permitSecretHash': json['permit_secret_hash'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'templateId': json['template_id'] == null ? undefined : json['template_id'],
+        'num': json['num'] == null ? undefined : json['num'],
+        'to': json['to'] == null ? undefined : json['to'],
+        'permitSecret': json['permit_secret'] == null ? undefined : json['permit_secret'],
+        'dataHash': json['data_hash'] == null ? undefined : json['data_hash'],
     };
 }
 
@@ -93,8 +91,8 @@ export function ActionParamsToJSONTyped(value?: ActionParams | null, ignoreDiscr
         'template_id': value['templateId'],
         'num': value['num'],
         'to': value['to'],
+        'permit_secret': value['permitSecret'],
         'data_hash': value['dataHash'],
-        'permit_secret_hash': value['permitSecretHash'],
     };
 }
 

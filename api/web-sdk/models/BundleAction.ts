@@ -14,60 +14,95 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ActionObjectsInnerStateOneOfExisting } from './ActionObjectsInnerStateOneOfExisting';
+import type { BundleActionInput } from './BundleActionInput';
 import {
-    ActionObjectsInnerStateOneOfExistingFromJSON,
-    ActionObjectsInnerStateOneOfExistingFromJSONTyped,
-    ActionObjectsInnerStateOneOfExistingToJSON,
-    ActionObjectsInnerStateOneOfExistingToJSONTyped,
-} from './ActionObjectsInnerStateOneOfExisting';
+    BundleActionInputFromJSON,
+    BundleActionInputFromJSONTyped,
+    BundleActionInputToJSON,
+    BundleActionInputToJSONTyped,
+} from './BundleActionInput';
+import type { BundleActionPath } from './BundleActionPath';
+import {
+    BundleActionPathFromJSON,
+    BundleActionPathFromJSONTyped,
+    BundleActionPathToJSON,
+    BundleActionPathToJSONTyped,
+} from './BundleActionPath';
+import type { BundlePermitIssue } from './BundlePermitIssue';
+import {
+    BundlePermitIssueFromJSON,
+    BundlePermitIssueFromJSONTyped,
+    BundlePermitIssueToJSON,
+    BundlePermitIssueToJSONTyped,
+} from './BundlePermitIssue';
 
 /**
  * 
  * @export
- * @interface ActionObjectsInnerStateOneOf
+ * @interface BundleAction
  */
-export interface ActionObjectsInnerStateOneOf {
+export interface BundleAction {
+    /**
+     * An unsigned 64-bit number as a decimal string.
+     */
+    batchSequence: string;
     /**
      * 
      */
-    existing: ActionObjectsInnerStateOneOfExisting;
+    action: BundleActionInput;
+    /**
+     * 
+     */
+    path: BundleActionPath;
+    /**
+     * On a permit action, what it signed; null on any other action.
+     */
+    permitIssue: BundlePermitIssue | null;
 }
 
 /**
- * Check if a given object implements the ActionObjectsInnerStateOneOf interface.
+ * Check if a given object implements the BundleAction interface.
  */
-export function instanceOfActionObjectsInnerStateOneOf(value: object): value is ActionObjectsInnerStateOneOf {
-    if (!('existing' in value) || value['existing'] === undefined) return false;
+export function instanceOfBundleAction(value: object): value is BundleAction {
+    if ((!('batchSequence' in (value as Record<string, any>)) && !('batch_sequence' in (value as Record<string, any>))) || ((value as Record<string, any>)['batchSequence'] === undefined && (value as Record<string, any>)['batch_sequence'] === undefined)) return false;
+    if (!('action' in value) || value['action'] === undefined) return false;
+    if (!('path' in value) || value['path'] === undefined) return false;
+    if ((!('permitIssue' in (value as Record<string, any>)) && !('permit_issue' in (value as Record<string, any>))) || ((value as Record<string, any>)['permitIssue'] === undefined && (value as Record<string, any>)['permit_issue'] === undefined)) return false;
     return true;
 }
 
-export function ActionObjectsInnerStateOneOfFromJSON(json: any): ActionObjectsInnerStateOneOf {
-    return ActionObjectsInnerStateOneOfFromJSONTyped(json, false);
+export function BundleActionFromJSON(json: any): BundleAction {
+    return BundleActionFromJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateOneOfFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionObjectsInnerStateOneOf {
+export function BundleActionFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleAction {
     if (json == null) {
         return json;
     }
     return {
         
-        'existing': ActionObjectsInnerStateOneOfExistingFromJSON(json['existing']),
+        'batchSequence': json['batch_sequence'],
+        'action': BundleActionInputFromJSON(json['action']),
+        'path': BundleActionPathFromJSON(json['path']),
+        'permitIssue': BundlePermitIssueFromJSON(json['permit_issue']),
     };
 }
 
-export function ActionObjectsInnerStateOneOfToJSON(json: any): ActionObjectsInnerStateOneOf {
-    return ActionObjectsInnerStateOneOfToJSONTyped(json, false);
+export function BundleActionToJSON(json: any): BundleAction {
+    return BundleActionToJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateOneOfToJSONTyped(value?: ActionObjectsInnerStateOneOf | null, ignoreDiscriminator: boolean = false): any {
+export function BundleActionToJSONTyped(value?: BundleAction | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'existing': ActionObjectsInnerStateOneOfExistingToJSON(value['existing']),
+        'batch_sequence': value['batchSequence'],
+        'action': BundleActionInputToJSON(value['action']),
+        'path': BundleActionPathToJSON(value['path']),
+        'permit_issue': BundlePermitIssueToJSON(value['permitIssue']),
     };
 }
 

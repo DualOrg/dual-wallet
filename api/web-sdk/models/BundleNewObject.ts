@@ -14,60 +14,74 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ActionObjectsInnerStateOneOf1New } from './ActionObjectsInnerStateOneOf1New';
+import type { BundleContent } from './BundleContent';
 import {
-    ActionObjectsInnerStateOneOf1NewFromJSON,
-    ActionObjectsInnerStateOneOf1NewFromJSONTyped,
-    ActionObjectsInnerStateOneOf1NewToJSON,
-    ActionObjectsInnerStateOneOf1NewToJSONTyped,
-} from './ActionObjectsInnerStateOneOf1New';
+    BundleContentFromJSON,
+    BundleContentFromJSONTyped,
+    BundleContentToJSON,
+    BundleContentToJSONTyped,
+} from './BundleContent';
 
 /**
  * 
  * @export
- * @interface ActionObjectsInnerStateOneOf1
+ * @interface BundleNewObject
  */
-export interface ActionObjectsInnerStateOneOf1 {
+export interface BundleNewObject {
+    /**
+     * A 20-byte address as 0x and 40 lowercase hex digits.
+     */
+    owner: string;
+    /**
+     * A 12-byte identifier as 0x and 24 lowercase hex digits.
+     */
+    templateId: string;
     /**
      * 
      */
-    _new: ActionObjectsInnerStateOneOf1New;
+    content: BundleContent;
 }
 
 /**
- * Check if a given object implements the ActionObjectsInnerStateOneOf1 interface.
+ * Check if a given object implements the BundleNewObject interface.
  */
-export function instanceOfActionObjectsInnerStateOneOf1(value: object): value is ActionObjectsInnerStateOneOf1 {
-    if ((!('_new' in (value as Record<string, any>)) && !('new' in (value as Record<string, any>))) || ((value as Record<string, any>)['_new'] === undefined && (value as Record<string, any>)['new'] === undefined)) return false;
+export function instanceOfBundleNewObject(value: object): value is BundleNewObject {
+    if (!('owner' in value) || value['owner'] === undefined) return false;
+    if ((!('templateId' in (value as Record<string, any>)) && !('template_id' in (value as Record<string, any>))) || ((value as Record<string, any>)['templateId'] === undefined && (value as Record<string, any>)['template_id'] === undefined)) return false;
+    if (!('content' in value) || value['content'] === undefined) return false;
     return true;
 }
 
-export function ActionObjectsInnerStateOneOf1FromJSON(json: any): ActionObjectsInnerStateOneOf1 {
-    return ActionObjectsInnerStateOneOf1FromJSONTyped(json, false);
+export function BundleNewObjectFromJSON(json: any): BundleNewObject {
+    return BundleNewObjectFromJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateOneOf1FromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionObjectsInnerStateOneOf1 {
+export function BundleNewObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleNewObject {
     if (json == null) {
         return json;
     }
     return {
         
-        '_new': ActionObjectsInnerStateOneOf1NewFromJSON(json['new']),
+        'owner': json['owner'],
+        'templateId': json['template_id'],
+        'content': BundleContentFromJSON(json['content']),
     };
 }
 
-export function ActionObjectsInnerStateOneOf1ToJSON(json: any): ActionObjectsInnerStateOneOf1 {
-    return ActionObjectsInnerStateOneOf1ToJSONTyped(json, false);
+export function BundleNewObjectToJSON(json: any): BundleNewObject {
+    return BundleNewObjectToJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateOneOf1ToJSONTyped(value?: ActionObjectsInnerStateOneOf1 | null, ignoreDiscriminator: boolean = false): any {
+export function BundleNewObjectToJSONTyped(value?: BundleNewObject | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'new': ActionObjectsInnerStateOneOf1NewToJSON(value['_new']),
+        'owner': value['owner'],
+        'template_id': value['templateId'],
+        'content': BundleContentToJSON(value['content']),
     };
 }
 

@@ -14,52 +14,60 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BundleBodyRemote } from './BundleBodyRemote';
+import {
+    BundleBodyRemoteFromJSON,
+    BundleBodyRemoteFromJSONTyped,
+    BundleBodyRemoteToJSON,
+    BundleBodyRemoteToJSONTyped,
+} from './BundleBodyRemote';
+
 /**
  * 
  * @export
- * @interface ActionBodyOneOf1Update
+ * @interface BundleActionBodyRemote
  */
-export interface ActionBodyOneOf1Update {
+export interface BundleActionBodyRemote {
     /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
+     * 
      */
-    customHash: string;
+    remote: BundleBodyRemote;
 }
 
 /**
- * Check if a given object implements the ActionBodyOneOf1Update interface.
+ * Check if a given object implements the BundleActionBodyRemote interface.
  */
-export function instanceOfActionBodyOneOf1Update(value: object): value is ActionBodyOneOf1Update {
-    if ((!('customHash' in (value as Record<string, any>)) && !('custom_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['customHash'] === undefined && (value as Record<string, any>)['custom_hash'] === undefined)) return false;
+export function instanceOfBundleActionBodyRemote(value: object): value is BundleActionBodyRemote {
+    if (!('remote' in value) || value['remote'] === undefined) return false;
     return true;
 }
 
-export function ActionBodyOneOf1UpdateFromJSON(json: any): ActionBodyOneOf1Update {
-    return ActionBodyOneOf1UpdateFromJSONTyped(json, false);
+export function BundleActionBodyRemoteFromJSON(json: any): BundleActionBodyRemote {
+    return BundleActionBodyRemoteFromJSONTyped(json, false);
 }
 
-export function ActionBodyOneOf1UpdateFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionBodyOneOf1Update {
+export function BundleActionBodyRemoteFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleActionBodyRemote {
     if (json == null) {
         return json;
     }
     return {
         
-        'customHash': json['custom_hash'],
+        'remote': BundleBodyRemoteFromJSON(json['remote']),
     };
 }
 
-export function ActionBodyOneOf1UpdateToJSON(json: any): ActionBodyOneOf1Update {
-    return ActionBodyOneOf1UpdateToJSONTyped(json, false);
+export function BundleActionBodyRemoteToJSON(json: any): BundleActionBodyRemote {
+    return BundleActionBodyRemoteToJSONTyped(json, false);
 }
 
-export function ActionBodyOneOf1UpdateToJSONTyped(value?: ActionBodyOneOf1Update | null, ignoreDiscriminator: boolean = false): any {
+export function BundleActionBodyRemoteToJSONTyped(value?: BundleActionBodyRemote | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'custom_hash': value['customHash'],
+        'remote': BundleBodyRemoteToJSON(value['remote']),
     };
 }
 

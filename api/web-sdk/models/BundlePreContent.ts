@@ -13,96 +13,66 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
-import type { Action } from './Action';
+import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { BundlePreContentCommitment } from './BundlePreContentCommitment';
 import {
-    ActionFromJSON,
-    ActionFromJSONTyped,
-    ActionToJSON,
-    ActionToJSONTyped,
-} from './Action';
-import type { PermitIssue } from './PermitIssue';
+    instanceOfBundlePreContentCommitment,
+    BundlePreContentCommitmentFromJSON,
+    BundlePreContentCommitmentFromJSONTyped,
+    BundlePreContentCommitmentToJSON,
+} from './BundlePreContentCommitment';
+import type { BundlePreContentFull } from './BundlePreContentFull';
 import {
-    PermitIssueFromJSON,
-    PermitIssueFromJSONTyped,
-    PermitIssueToJSON,
-    PermitIssueToJSONTyped,
-} from './PermitIssue';
-import type { ObjectBundleActionsInnerPath } from './ObjectBundleActionsInnerPath';
-import {
-    ObjectBundleActionsInnerPathFromJSON,
-    ObjectBundleActionsInnerPathFromJSONTyped,
-    ObjectBundleActionsInnerPathToJSON,
-    ObjectBundleActionsInnerPathToJSONTyped,
-} from './ObjectBundleActionsInnerPath';
+    instanceOfBundlePreContentFull,
+    BundlePreContentFullFromJSON,
+    BundlePreContentFullFromJSONTyped,
+    BundlePreContentFullToJSON,
+} from './BundlePreContentFull';
 
 /**
+ * @type BundlePreContent
  * 
  * @export
- * @interface ObjectBundleActionsInner
  */
-export interface ObjectBundleActionsInner {
-    /**
-     * An unsigned 64-bit number as a decimal string.
-     */
-    batchSequence: string;
-    /**
-     * 
-     */
-    action: Action;
-    /**
-     * 
-     */
-    path: ObjectBundleActionsInnerPath;
-    /**
-     * On a permit action, what it signed; null on any other action.
-     */
-    permitIssue: PermitIssue | null;
+export type BundlePreContent = BundlePreContentCommitment | BundlePreContentFull;
+
+export function BundlePreContentFromJSON(json: any): BundlePreContent {
+    return BundlePreContentFromJSONTyped(json, false);
 }
 
-/**
- * Check if a given object implements the ObjectBundleActionsInner interface.
- */
-export function instanceOfObjectBundleActionsInner(value: object): value is ObjectBundleActionsInner {
-    if ((!('batchSequence' in (value as Record<string, any>)) && !('batch_sequence' in (value as Record<string, any>))) || ((value as Record<string, any>)['batchSequence'] === undefined && (value as Record<string, any>)['batch_sequence'] === undefined)) return false;
-    if (!('action' in value) || value['action'] === undefined) return false;
-    if (!('path' in value) || value['path'] === undefined) return false;
-    if ((!('permitIssue' in (value as Record<string, any>)) && !('permit_issue' in (value as Record<string, any>))) || ((value as Record<string, any>)['permitIssue'] === undefined && (value as Record<string, any>)['permit_issue'] === undefined)) return false;
-    return true;
-}
-
-export function ObjectBundleActionsInnerFromJSON(json: any): ObjectBundleActionsInner {
-    return ObjectBundleActionsInnerFromJSONTyped(json, false);
-}
-
-export function ObjectBundleActionsInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): ObjectBundleActionsInner {
+export function BundlePreContentFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundlePreContent {
     if (json == null) {
         return json;
     }
-    return {
-        
-        'batchSequence': json['batch_sequence'],
-        'action': ActionFromJSON(json['action']),
-        'path': ObjectBundleActionsInnerPathFromJSON(json['path']),
-        'permitIssue': PermitIssueFromJSON(json['permit_issue']),
-    };
+    if (typeof json !== 'object') {
+        return json;
+    }
+    if (instanceOfBundlePreContentCommitment(json)) {
+        return BundlePreContentCommitmentFromJSONTyped(json, true);
+    }
+    if (instanceOfBundlePreContentFull(json)) {
+        return BundlePreContentFullFromJSONTyped(json, true);
+    }
+    return {} as any;
 }
 
-export function ObjectBundleActionsInnerToJSON(json: any): ObjectBundleActionsInner {
-    return ObjectBundleActionsInnerToJSONTyped(json, false);
+export function BundlePreContentToJSON(json: any): any {
+    return BundlePreContentToJSONTyped(json, false);
 }
 
-export function ObjectBundleActionsInnerToJSONTyped(value?: ObjectBundleActionsInner | null, ignoreDiscriminator: boolean = false): any {
+export function BundlePreContentToJSONTyped(value?: BundlePreContent | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-
-    return {
-        
-        'batch_sequence': value['batchSequence'],
-        'action': ActionToJSON(value['action']),
-        'path': ObjectBundleActionsInnerPathToJSON(value['path']),
-        'permit_issue': PermitIssueToJSON(value['permitIssue']),
-    };
+    if (typeof value !== 'object') {
+        return value;
+    }
+    if (instanceOfBundlePreContentCommitment(value)) {
+        return BundlePreContentCommitmentToJSON(value as BundlePreContentCommitment);
+    }
+    if (instanceOfBundlePreContentFull(value)) {
+        return BundlePreContentFullToJSON(value as BundlePreContentFull);
+    }
+    return {};
 }
 

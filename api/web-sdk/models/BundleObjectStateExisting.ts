@@ -13,66 +13,61 @@
  * Do not edit the class manually.
  */
 
-import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
-import type { ActionObjectsInnerStateOneOfExistingContentOneOf } from './ActionObjectsInnerStateOneOfExistingContentOneOf';
+import { mapValues } from '../runtime';
+import type { BundlePreObject } from './BundlePreObject';
 import {
-    instanceOfActionObjectsInnerStateOneOfExistingContentOneOf,
-    ActionObjectsInnerStateOneOfExistingContentOneOfFromJSON,
-    ActionObjectsInnerStateOneOfExistingContentOneOfFromJSONTyped,
-    ActionObjectsInnerStateOneOfExistingContentOneOfToJSON,
-} from './ActionObjectsInnerStateOneOfExistingContentOneOf';
-import type { ActionObjectsInnerStateOneOfExistingContentOneOf1 } from './ActionObjectsInnerStateOneOfExistingContentOneOf1';
-import {
-    instanceOfActionObjectsInnerStateOneOfExistingContentOneOf1,
-    ActionObjectsInnerStateOneOfExistingContentOneOf1FromJSON,
-    ActionObjectsInnerStateOneOfExistingContentOneOf1FromJSONTyped,
-    ActionObjectsInnerStateOneOfExistingContentOneOf1ToJSON,
-} from './ActionObjectsInnerStateOneOfExistingContentOneOf1';
+    BundlePreObjectFromJSON,
+    BundlePreObjectFromJSONTyped,
+    BundlePreObjectToJSON,
+    BundlePreObjectToJSONTyped,
+} from './BundlePreObject';
 
 /**
- * @type ActionObjectsInnerStateOneOfExistingContent
- * The content's fingerprint (`commitment`), or the full content fingerprints (`full`).
+ * 
  * @export
+ * @interface BundleObjectStateExisting
  */
-export type ActionObjectsInnerStateOneOfExistingContent = ActionObjectsInnerStateOneOfExistingContentOneOf | ActionObjectsInnerStateOneOfExistingContentOneOf1;
-
-export function ActionObjectsInnerStateOneOfExistingContentFromJSON(json: any): ActionObjectsInnerStateOneOfExistingContent {
-    return ActionObjectsInnerStateOneOfExistingContentFromJSONTyped(json, false);
+export interface BundleObjectStateExisting {
+    /**
+     * 
+     */
+    existing: BundlePreObject;
 }
 
-export function ActionObjectsInnerStateOneOfExistingContentFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionObjectsInnerStateOneOfExistingContent {
+/**
+ * Check if a given object implements the BundleObjectStateExisting interface.
+ */
+export function instanceOfBundleObjectStateExisting(value: object): value is BundleObjectStateExisting {
+    if (!('existing' in value) || value['existing'] === undefined) return false;
+    return true;
+}
+
+export function BundleObjectStateExistingFromJSON(json: any): BundleObjectStateExisting {
+    return BundleObjectStateExistingFromJSONTyped(json, false);
+}
+
+export function BundleObjectStateExistingFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleObjectStateExisting {
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfActionObjectsInnerStateOneOfExistingContentOneOf(json)) {
-        return ActionObjectsInnerStateOneOfExistingContentOneOfFromJSONTyped(json, true);
-    }
-    if (instanceOfActionObjectsInnerStateOneOfExistingContentOneOf1(json)) {
-        return ActionObjectsInnerStateOneOfExistingContentOneOf1FromJSONTyped(json, true);
-    }
-    return {} as any;
+    return {
+        
+        'existing': BundlePreObjectFromJSON(json['existing']),
+    };
 }
 
-export function ActionObjectsInnerStateOneOfExistingContentToJSON(json: any): any {
-    return ActionObjectsInnerStateOneOfExistingContentToJSONTyped(json, false);
+export function BundleObjectStateExistingToJSON(json: any): BundleObjectStateExisting {
+    return BundleObjectStateExistingToJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateOneOfExistingContentToJSONTyped(value?: ActionObjectsInnerStateOneOfExistingContent | null, ignoreDiscriminator: boolean = false): any {
+export function BundleObjectStateExistingToJSONTyped(value?: BundleObjectStateExisting | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfActionObjectsInnerStateOneOfExistingContentOneOf(value)) {
-        return ActionObjectsInnerStateOneOfExistingContentOneOfToJSON(value as ActionObjectsInnerStateOneOfExistingContentOneOf);
-    }
-    if (instanceOfActionObjectsInnerStateOneOfExistingContentOneOf1(value)) {
-        return ActionObjectsInnerStateOneOfExistingContentOneOf1ToJSON(value as ActionObjectsInnerStateOneOfExistingContentOneOf1);
-    }
-    return {};
+
+    return {
+        
+        'existing': BundlePreObjectToJSON(value['existing']),
+    };
 }
 

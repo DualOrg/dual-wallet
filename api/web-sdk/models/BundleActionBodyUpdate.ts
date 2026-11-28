@@ -14,62 +14,60 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BundleBodyUpdate } from './BundleBodyUpdate';
+import {
+    BundleBodyUpdateFromJSON,
+    BundleBodyUpdateFromJSONTyped,
+    BundleBodyUpdateToJSON,
+    BundleBodyUpdateToJSONTyped,
+} from './BundleBodyUpdate';
+
 /**
- * For an object that existed before version 4 took effect: the object as
- * version 4 started it, and its place in that starting state. Null for an
- * object created later.
  * 
  * @export
- * @interface ObjectBundleGenesis
+ * @interface BundleActionBodyUpdate
  */
-export interface ObjectBundleGenesis {
+export interface BundleActionBodyUpdate {
     /**
      * 
      */
-    object: object;
-    /**
-     * 
-     */
-    sideNodes: Array<string>;
+    update: BundleBodyUpdate;
 }
 
 /**
- * Check if a given object implements the ObjectBundleGenesis interface.
+ * Check if a given object implements the BundleActionBodyUpdate interface.
  */
-export function instanceOfObjectBundleGenesis(value: object): value is ObjectBundleGenesis {
-    if (!('object' in value) || value['object'] === undefined) return false;
-    if ((!('sideNodes' in (value as Record<string, any>)) && !('side_nodes' in (value as Record<string, any>))) || ((value as Record<string, any>)['sideNodes'] === undefined && (value as Record<string, any>)['side_nodes'] === undefined)) return false;
+export function instanceOfBundleActionBodyUpdate(value: object): value is BundleActionBodyUpdate {
+    if (!('update' in value) || value['update'] === undefined) return false;
     return true;
 }
 
-export function ObjectBundleGenesisFromJSON(json: any): ObjectBundleGenesis {
-    return ObjectBundleGenesisFromJSONTyped(json, false);
+export function BundleActionBodyUpdateFromJSON(json: any): BundleActionBodyUpdate {
+    return BundleActionBodyUpdateFromJSONTyped(json, false);
 }
 
-export function ObjectBundleGenesisFromJSONTyped(json: any, ignoreDiscriminator: boolean): ObjectBundleGenesis {
+export function BundleActionBodyUpdateFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleActionBodyUpdate {
     if (json == null) {
         return json;
     }
     return {
         
-        'object': json['object'],
-        'sideNodes': json['side_nodes'],
+        'update': BundleBodyUpdateFromJSON(json['update']),
     };
 }
 
-export function ObjectBundleGenesisToJSON(json: any): ObjectBundleGenesis {
-    return ObjectBundleGenesisToJSONTyped(json, false);
+export function BundleActionBodyUpdateToJSON(json: any): BundleActionBodyUpdate {
+    return BundleActionBodyUpdateToJSONTyped(json, false);
 }
 
-export function ObjectBundleGenesisToJSONTyped(value?: ObjectBundleGenesis | null, ignoreDiscriminator: boolean = false): any {
+export function BundleActionBodyUpdateToJSONTyped(value?: BundleActionBodyUpdate | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'object': value['object'],
-        'side_nodes': value['sideNodes'],
+        'update': BundleBodyUpdateToJSON(value['update']),
     };
 }
 

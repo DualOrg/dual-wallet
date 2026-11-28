@@ -13,61 +13,92 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
-import type { Content } from './Content';
+import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { BundleActionBodyDrop } from './BundleActionBodyDrop';
 import {
-    ContentFromJSON,
-    ContentFromJSONTyped,
-    ContentToJSON,
-    ContentToJSONTyped,
-} from './Content';
+    instanceOfBundleActionBodyDrop,
+    BundleActionBodyDropFromJSON,
+    BundleActionBodyDropFromJSONTyped,
+    BundleActionBodyDropToJSON,
+} from './BundleActionBodyDrop';
+import type { BundleActionBodyNone } from './BundleActionBodyNone';
+import {
+    instanceOfBundleActionBodyNone,
+    BundleActionBodyNoneFromJSON,
+    BundleActionBodyNoneFromJSONTyped,
+    BundleActionBodyNoneToJSON,
+} from './BundleActionBodyNone';
+import type { BundleActionBodyRemote } from './BundleActionBodyRemote';
+import {
+    instanceOfBundleActionBodyRemote,
+    BundleActionBodyRemoteFromJSON,
+    BundleActionBodyRemoteFromJSONTyped,
+    BundleActionBodyRemoteToJSON,
+} from './BundleActionBodyRemote';
+import type { BundleActionBodyUpdate } from './BundleActionBodyUpdate';
+import {
+    instanceOfBundleActionBodyUpdate,
+    BundleActionBodyUpdateFromJSON,
+    BundleActionBodyUpdateFromJSONTyped,
+    BundleActionBodyUpdateToJSON,
+} from './BundleActionBodyUpdate';
 
 /**
+ * @type BundleActionBody
  * 
  * @export
- * @interface ActionObjectsInnerStateOneOfExistingContentOneOf1
  */
-export interface ActionObjectsInnerStateOneOfExistingContentOneOf1 {
-    /**
-     * 
-     */
-    full: Content;
+export type BundleActionBody = BundleActionBodyDrop | BundleActionBodyNone | BundleActionBodyRemote | BundleActionBodyUpdate;
+
+export function BundleActionBodyFromJSON(json: any): BundleActionBody {
+    return BundleActionBodyFromJSONTyped(json, false);
 }
 
-/**
- * Check if a given object implements the ActionObjectsInnerStateOneOfExistingContentOneOf1 interface.
- */
-export function instanceOfActionObjectsInnerStateOneOfExistingContentOneOf1(value: object): value is ActionObjectsInnerStateOneOfExistingContentOneOf1 {
-    if (!('full' in value) || value['full'] === undefined) return false;
-    return true;
-}
-
-export function ActionObjectsInnerStateOneOfExistingContentOneOf1FromJSON(json: any): ActionObjectsInnerStateOneOfExistingContentOneOf1 {
-    return ActionObjectsInnerStateOneOfExistingContentOneOf1FromJSONTyped(json, false);
-}
-
-export function ActionObjectsInnerStateOneOfExistingContentOneOf1FromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionObjectsInnerStateOneOfExistingContentOneOf1 {
+export function BundleActionBodyFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleActionBody {
     if (json == null) {
         return json;
     }
-    return {
-        
-        'full': ContentFromJSON(json['full']),
-    };
+    if (typeof json !== 'object') {
+        return json;
+    }
+    if (instanceOfBundleActionBodyDrop(json)) {
+        return BundleActionBodyDropFromJSONTyped(json, true);
+    }
+    if (instanceOfBundleActionBodyNone(json)) {
+        return BundleActionBodyNoneFromJSONTyped(json, true);
+    }
+    if (instanceOfBundleActionBodyRemote(json)) {
+        return BundleActionBodyRemoteFromJSONTyped(json, true);
+    }
+    if (instanceOfBundleActionBodyUpdate(json)) {
+        return BundleActionBodyUpdateFromJSONTyped(json, true);
+    }
+    return {} as any;
 }
 
-export function ActionObjectsInnerStateOneOfExistingContentOneOf1ToJSON(json: any): ActionObjectsInnerStateOneOfExistingContentOneOf1 {
-    return ActionObjectsInnerStateOneOfExistingContentOneOf1ToJSONTyped(json, false);
+export function BundleActionBodyToJSON(json: any): any {
+    return BundleActionBodyToJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateOneOfExistingContentOneOf1ToJSONTyped(value?: ActionObjectsInnerStateOneOfExistingContentOneOf1 | null, ignoreDiscriminator: boolean = false): any {
+export function BundleActionBodyToJSONTyped(value?: BundleActionBody | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-
-    return {
-        
-        'full': ContentToJSON(value['full']),
-    };
+    if (typeof value !== 'object') {
+        return value;
+    }
+    if (instanceOfBundleActionBodyDrop(value)) {
+        return BundleActionBodyDropToJSON(value as BundleActionBodyDrop);
+    }
+    if (instanceOfBundleActionBodyNone(value)) {
+        return BundleActionBodyNoneToJSON(value as BundleActionBodyNone);
+    }
+    if (instanceOfBundleActionBodyRemote(value)) {
+        return BundleActionBodyRemoteToJSON(value as BundleActionBodyRemote);
+    }
+    if (instanceOfBundleActionBodyUpdate(value)) {
+        return BundleActionBodyUpdateToJSON(value as BundleActionBodyUpdate);
+    }
+    return {};
 }
 

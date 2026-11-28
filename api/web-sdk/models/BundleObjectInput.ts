@@ -14,88 +14,67 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ActionObjectsInnerStateOneOfExistingContent } from './ActionObjectsInnerStateOneOfExistingContent';
+import type { BundleObjectState } from './BundleObjectState';
 import {
-    ActionObjectsInnerStateOneOfExistingContentFromJSON,
-    ActionObjectsInnerStateOneOfExistingContentFromJSONTyped,
-    ActionObjectsInnerStateOneOfExistingContentToJSON,
-    ActionObjectsInnerStateOneOfExistingContentToJSONTyped,
-} from './ActionObjectsInnerStateOneOfExistingContent';
+    BundleObjectStateFromJSON,
+    BundleObjectStateFromJSONTyped,
+    BundleObjectStateToJSON,
+    BundleObjectStateToJSONTyped,
+} from './BundleObjectState';
 
 /**
  * 
  * @export
- * @interface ActionObjectsInnerStateOneOfExisting
+ * @interface BundleObjectInput
  */
-export interface ActionObjectsInnerStateOneOfExisting {
-    /**
-     * A 20-byte address as 0x and 40 lowercase hex digits.
-     */
-    owner: string;
-    /**
-     * An unsigned 64-bit number as a decimal string.
-     */
-    nonce: string;
+export interface BundleObjectInput {
     /**
      * A 12-byte identifier as 0x and 24 lowercase hex digits.
      */
-    templateId: string;
+    id: string;
     /**
-     * 
+     * The object before the action (`existing`), or the object the action creates (`new`).
      */
-    flags: number;
-    /**
-     * 
-     */
-    content: ActionObjectsInnerStateOneOfExistingContent;
+    state: BundleObjectState;
 }
 
 /**
- * Check if a given object implements the ActionObjectsInnerStateOneOfExisting interface.
+ * Check if a given object implements the BundleObjectInput interface.
  */
-export function instanceOfActionObjectsInnerStateOneOfExisting(value: object): value is ActionObjectsInnerStateOneOfExisting {
-    if (!('owner' in value) || value['owner'] === undefined) return false;
-    if (!('nonce' in value) || value['nonce'] === undefined) return false;
-    if ((!('templateId' in (value as Record<string, any>)) && !('template_id' in (value as Record<string, any>))) || ((value as Record<string, any>)['templateId'] === undefined && (value as Record<string, any>)['template_id'] === undefined)) return false;
-    if (!('flags' in value) || value['flags'] === undefined) return false;
-    if (!('content' in value) || value['content'] === undefined) return false;
+export function instanceOfBundleObjectInput(value: object): value is BundleObjectInput {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('state' in value) || value['state'] === undefined) return false;
     return true;
 }
 
-export function ActionObjectsInnerStateOneOfExistingFromJSON(json: any): ActionObjectsInnerStateOneOfExisting {
-    return ActionObjectsInnerStateOneOfExistingFromJSONTyped(json, false);
+export function BundleObjectInputFromJSON(json: any): BundleObjectInput {
+    return BundleObjectInputFromJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateOneOfExistingFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionObjectsInnerStateOneOfExisting {
+export function BundleObjectInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleObjectInput {
     if (json == null) {
         return json;
     }
     return {
         
-        'owner': json['owner'],
-        'nonce': json['nonce'],
-        'templateId': json['template_id'],
-        'flags': json['flags'],
-        'content': ActionObjectsInnerStateOneOfExistingContentFromJSON(json['content']),
+        'id': json['id'],
+        'state': BundleObjectStateFromJSON(json['state']),
     };
 }
 
-export function ActionObjectsInnerStateOneOfExistingToJSON(json: any): ActionObjectsInnerStateOneOfExisting {
-    return ActionObjectsInnerStateOneOfExistingToJSONTyped(json, false);
+export function BundleObjectInputToJSON(json: any): BundleObjectInput {
+    return BundleObjectInputToJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateOneOfExistingToJSONTyped(value?: ActionObjectsInnerStateOneOfExisting | null, ignoreDiscriminator: boolean = false): any {
+export function BundleObjectInputToJSONTyped(value?: BundleObjectInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'owner': value['owner'],
-        'nonce': value['nonce'],
-        'template_id': value['templateId'],
-        'flags': value['flags'],
-        'content': ActionObjectsInnerStateOneOfExistingContentToJSON(value['content']),
+        'id': value['id'],
+        'state': BundleObjectStateToJSON(value['state']),
     };
 }
 

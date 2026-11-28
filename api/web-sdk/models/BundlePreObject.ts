@@ -13,66 +13,89 @@
  * Do not edit the class manually.
  */
 
-import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
-import type { ActionObjectsInnerStateOneOf } from './ActionObjectsInnerStateOneOf';
+import { mapValues } from '../runtime';
+import type { BundlePreContent } from './BundlePreContent';
 import {
-    instanceOfActionObjectsInnerStateOneOf,
-    ActionObjectsInnerStateOneOfFromJSON,
-    ActionObjectsInnerStateOneOfFromJSONTyped,
-    ActionObjectsInnerStateOneOfToJSON,
-} from './ActionObjectsInnerStateOneOf';
-import type { ActionObjectsInnerStateOneOf1 } from './ActionObjectsInnerStateOneOf1';
-import {
-    instanceOfActionObjectsInnerStateOneOf1,
-    ActionObjectsInnerStateOneOf1FromJSON,
-    ActionObjectsInnerStateOneOf1FromJSONTyped,
-    ActionObjectsInnerStateOneOf1ToJSON,
-} from './ActionObjectsInnerStateOneOf1';
+    BundlePreContentFromJSON,
+    BundlePreContentFromJSONTyped,
+    BundlePreContentToJSON,
+    BundlePreContentToJSONTyped,
+} from './BundlePreContent';
 
 /**
- * @type ActionObjectsInnerState
- * The object before the action (`existing`), or the object the action creates (`new`).
+ * 
  * @export
+ * @interface BundlePreObject
  */
-export type ActionObjectsInnerState = ActionObjectsInnerStateOneOf | ActionObjectsInnerStateOneOf1;
-
-export function ActionObjectsInnerStateFromJSON(json: any): ActionObjectsInnerState {
-    return ActionObjectsInnerStateFromJSONTyped(json, false);
+export interface BundlePreObject {
+    /**
+     * A 20-byte address as 0x and 40 lowercase hex digits.
+     */
+    owner: string;
+    /**
+     * An unsigned 64-bit number as a decimal string.
+     */
+    nonce: string;
+    /**
+     * A 12-byte identifier as 0x and 24 lowercase hex digits.
+     */
+    templateId: string;
+    /**
+     * 
+     */
+    flags: number;
+    /**
+     * The content's fingerprint (`commitment`), or the full content fingerprints (`full`).
+     */
+    content: BundlePreContent;
 }
 
-export function ActionObjectsInnerStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionObjectsInnerState {
+/**
+ * Check if a given object implements the BundlePreObject interface.
+ */
+export function instanceOfBundlePreObject(value: object): value is BundlePreObject {
+    if (!('owner' in value) || value['owner'] === undefined) return false;
+    if (!('nonce' in value) || value['nonce'] === undefined) return false;
+    if ((!('templateId' in (value as Record<string, any>)) && !('template_id' in (value as Record<string, any>))) || ((value as Record<string, any>)['templateId'] === undefined && (value as Record<string, any>)['template_id'] === undefined)) return false;
+    if (!('flags' in value) || value['flags'] === undefined) return false;
+    if (!('content' in value) || value['content'] === undefined) return false;
+    return true;
+}
+
+export function BundlePreObjectFromJSON(json: any): BundlePreObject {
+    return BundlePreObjectFromJSONTyped(json, false);
+}
+
+export function BundlePreObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundlePreObject {
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfActionObjectsInnerStateOneOf(json)) {
-        return ActionObjectsInnerStateOneOfFromJSONTyped(json, true);
-    }
-    if (instanceOfActionObjectsInnerStateOneOf1(json)) {
-        return ActionObjectsInnerStateOneOf1FromJSONTyped(json, true);
-    }
-    return {} as any;
+    return {
+        
+        'owner': json['owner'],
+        'nonce': json['nonce'],
+        'templateId': json['template_id'],
+        'flags': json['flags'],
+        'content': BundlePreContentFromJSON(json['content']),
+    };
 }
 
-export function ActionObjectsInnerStateToJSON(json: any): any {
-    return ActionObjectsInnerStateToJSONTyped(json, false);
+export function BundlePreObjectToJSON(json: any): BundlePreObject {
+    return BundlePreObjectToJSONTyped(json, false);
 }
 
-export function ActionObjectsInnerStateToJSONTyped(value?: ActionObjectsInnerState | null, ignoreDiscriminator: boolean = false): any {
+export function BundlePreObjectToJSONTyped(value?: BundlePreObject | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfActionObjectsInnerStateOneOf(value)) {
-        return ActionObjectsInnerStateOneOfToJSON(value as ActionObjectsInnerStateOneOf);
-    }
-    if (instanceOfActionObjectsInnerStateOneOf1(value)) {
-        return ActionObjectsInnerStateOneOf1ToJSON(value as ActionObjectsInnerStateOneOf1);
-    }
-    return {};
+
+    return {
+        
+        'owner': value['owner'],
+        'nonce': value['nonce'],
+        'template_id': value['templateId'],
+        'flags': value['flags'],
+        'content': BundlePreContentToJSON(value['content']),
+    };
 }
 

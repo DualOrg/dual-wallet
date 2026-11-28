@@ -15,109 +15,86 @@
 
 import { mapValues } from '../runtime';
 /**
- * What a batch committed on chain. Its fingerprint, chained with
- * `prev_hash`, is the batch hash the chain records.
  * 
  * @export
- * @interface Commitment
+ * @interface BundleActionParams
  */
-export interface Commitment {
-    /**
-     * Always 4.
-     */
-    version: number;
+export interface BundleActionParams {
     /**
      * A 12-byte identifier as 0x and 24 lowercase hex digits.
      */
     id: string;
     /**
-     * An unsigned 64-bit number as a decimal string.
+     * A 12-byte identifier as 0x and 24 lowercase hex digits.
      */
-    sequence: string;
+    templateId: string;
     /**
      * 
      */
-    actionCount: number;
+    num: number;
+    /**
+     * A 20-byte address as 0x and 40 lowercase hex digits.
+     */
+    to: string;
     /**
      * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
      */
-    actionsRoot: string;
+    dataHash: string;
     /**
      * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
      */
-    prevHash: string;
-    /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
-     */
-    prevRoot: string;
-    /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
-     */
-    newRoot: string;
-    /**
-     * An unsigned 64-bit number as a decimal string.
-     */
-    whenCreated: string;
+    permitSecretHash: string;
 }
 
 /**
- * Check if a given object implements the Commitment interface.
+ * Check if a given object implements the BundleActionParams interface.
  */
-export function instanceOfCommitment(value: object): value is Commitment {
-    if (!('version' in value) || value['version'] === undefined) return false;
+export function instanceOfBundleActionParams(value: object): value is BundleActionParams {
     if (!('id' in value) || value['id'] === undefined) return false;
-    if (!('sequence' in value) || value['sequence'] === undefined) return false;
-    if ((!('actionCount' in (value as Record<string, any>)) && !('action_count' in (value as Record<string, any>))) || ((value as Record<string, any>)['actionCount'] === undefined && (value as Record<string, any>)['action_count'] === undefined)) return false;
-    if ((!('actionsRoot' in (value as Record<string, any>)) && !('actions_root' in (value as Record<string, any>))) || ((value as Record<string, any>)['actionsRoot'] === undefined && (value as Record<string, any>)['actions_root'] === undefined)) return false;
-    if ((!('prevHash' in (value as Record<string, any>)) && !('prev_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['prevHash'] === undefined && (value as Record<string, any>)['prev_hash'] === undefined)) return false;
-    if ((!('prevRoot' in (value as Record<string, any>)) && !('prev_root' in (value as Record<string, any>))) || ((value as Record<string, any>)['prevRoot'] === undefined && (value as Record<string, any>)['prev_root'] === undefined)) return false;
-    if ((!('newRoot' in (value as Record<string, any>)) && !('new_root' in (value as Record<string, any>))) || ((value as Record<string, any>)['newRoot'] === undefined && (value as Record<string, any>)['new_root'] === undefined)) return false;
-    if ((!('whenCreated' in (value as Record<string, any>)) && !('when_created' in (value as Record<string, any>))) || ((value as Record<string, any>)['whenCreated'] === undefined && (value as Record<string, any>)['when_created'] === undefined)) return false;
+    if ((!('templateId' in (value as Record<string, any>)) && !('template_id' in (value as Record<string, any>))) || ((value as Record<string, any>)['templateId'] === undefined && (value as Record<string, any>)['template_id'] === undefined)) return false;
+    if (!('num' in value) || value['num'] === undefined) return false;
+    if (!('to' in value) || value['to'] === undefined) return false;
+    if ((!('dataHash' in (value as Record<string, any>)) && !('data_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['dataHash'] === undefined && (value as Record<string, any>)['data_hash'] === undefined)) return false;
+    if ((!('permitSecretHash' in (value as Record<string, any>)) && !('permit_secret_hash' in (value as Record<string, any>))) || ((value as Record<string, any>)['permitSecretHash'] === undefined && (value as Record<string, any>)['permit_secret_hash'] === undefined)) return false;
     return true;
 }
 
-export function CommitmentFromJSON(json: any): Commitment {
-    return CommitmentFromJSONTyped(json, false);
+export function BundleActionParamsFromJSON(json: any): BundleActionParams {
+    return BundleActionParamsFromJSONTyped(json, false);
 }
 
-export function CommitmentFromJSONTyped(json: any, ignoreDiscriminator: boolean): Commitment {
+export function BundleActionParamsFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleActionParams {
     if (json == null) {
         return json;
     }
     return {
         
-        'version': json['version'],
         'id': json['id'],
-        'sequence': json['sequence'],
-        'actionCount': json['action_count'],
-        'actionsRoot': json['actions_root'],
-        'prevHash': json['prev_hash'],
-        'prevRoot': json['prev_root'],
-        'newRoot': json['new_root'],
-        'whenCreated': json['when_created'],
+        'templateId': json['template_id'],
+        'num': json['num'],
+        'to': json['to'],
+        'dataHash': json['data_hash'],
+        'permitSecretHash': json['permit_secret_hash'],
     };
 }
 
-export function CommitmentToJSON(json: any): Commitment {
-    return CommitmentToJSONTyped(json, false);
+export function BundleActionParamsToJSON(json: any): BundleActionParams {
+    return BundleActionParamsToJSONTyped(json, false);
 }
 
-export function CommitmentToJSONTyped(value?: Commitment | null, ignoreDiscriminator: boolean = false): any {
+export function BundleActionParamsToJSONTyped(value?: BundleActionParams | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'version': value['version'],
         'id': value['id'],
-        'sequence': value['sequence'],
-        'action_count': value['actionCount'],
-        'actions_root': value['actionsRoot'],
-        'prev_hash': value['prevHash'],
-        'prev_root': value['prevRoot'],
-        'new_root': value['newRoot'],
-        'when_created': value['whenCreated'],
+        'template_id': value['templateId'],
+        'num': value['num'],
+        'to': value['to'],
+        'data_hash': value['dataHash'],
+        'permit_secret_hash': value['permitSecretHash'],
     };
 }
 

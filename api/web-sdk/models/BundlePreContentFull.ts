@@ -14,66 +14,60 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BundleContent } from './BundleContent';
+import {
+    BundleContentFromJSON,
+    BundleContentFromJSONTyped,
+    BundleContentToJSON,
+    BundleContentToJSONTyped,
+} from './BundleContent';
+
 /**
- * The action's place among the actions of its batch.
+ * 
  * @export
- * @interface ObjectBundleActionsInnerPath
+ * @interface BundlePreContentFull
  */
-export interface ObjectBundleActionsInnerPath {
+export interface BundlePreContentFull {
     /**
      * 
      */
-    index: number;
-    /**
-     * 
-     */
-    count: number;
-    /**
-     * 
-     */
-    siblings: Array<string>;
+    full: BundleContent;
 }
 
 /**
- * Check if a given object implements the ObjectBundleActionsInnerPath interface.
+ * Check if a given object implements the BundlePreContentFull interface.
  */
-export function instanceOfObjectBundleActionsInnerPath(value: object): value is ObjectBundleActionsInnerPath {
-    if (!('index' in value) || value['index'] === undefined) return false;
-    if (!('count' in value) || value['count'] === undefined) return false;
-    if (!('siblings' in value) || value['siblings'] === undefined) return false;
+export function instanceOfBundlePreContentFull(value: object): value is BundlePreContentFull {
+    if (!('full' in value) || value['full'] === undefined) return false;
     return true;
 }
 
-export function ObjectBundleActionsInnerPathFromJSON(json: any): ObjectBundleActionsInnerPath {
-    return ObjectBundleActionsInnerPathFromJSONTyped(json, false);
+export function BundlePreContentFullFromJSON(json: any): BundlePreContentFull {
+    return BundlePreContentFullFromJSONTyped(json, false);
 }
 
-export function ObjectBundleActionsInnerPathFromJSONTyped(json: any, ignoreDiscriminator: boolean): ObjectBundleActionsInnerPath {
+export function BundlePreContentFullFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundlePreContentFull {
     if (json == null) {
         return json;
     }
     return {
         
-        'index': json['index'],
-        'count': json['count'],
-        'siblings': json['siblings'],
+        'full': BundleContentFromJSON(json['full']),
     };
 }
 
-export function ObjectBundleActionsInnerPathToJSON(json: any): ObjectBundleActionsInnerPath {
-    return ObjectBundleActionsInnerPathToJSONTyped(json, false);
+export function BundlePreContentFullToJSON(json: any): BundlePreContentFull {
+    return BundlePreContentFullToJSONTyped(json, false);
 }
 
-export function ObjectBundleActionsInnerPathToJSONTyped(value?: ObjectBundleActionsInnerPath | null, ignoreDiscriminator: boolean = false): any {
+export function BundlePreContentFullToJSONTyped(value?: BundlePreContentFull | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'index': value['index'],
-        'count': value['count'],
-        'siblings': value['siblings'],
+        'full': BundleContentToJSON(value['full']),
     };
 }
 

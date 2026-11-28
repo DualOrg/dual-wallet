@@ -15,96 +15,51 @@
 
 import { mapValues } from '../runtime';
 /**
- * What a permit action signed, with the texts exactly as they were sent: the
- * issue or the revoke of a permission. The secret itself is never included,
- * only its fingerprint.
  * 
  * @export
- * @interface PermitIssue
+ * @interface BundlePreContentCommitment
  */
-export interface PermitIssue {
+export interface BundlePreContentCommitment {
     /**
-     * 
-     */
-    id: string;
-    /**
-     * 
-     */
-    scope: string;
-    /**
-     * 
+     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
      */
     commitment: string;
-    /**
-     * 
-     */
-    recipient: string;
-    /**
-     * An unsigned 64-bit number as a decimal string.
-     */
-    nonce: string;
-    /**
-     * 
-     */
-    deadline: string;
-    /**
-     * 
-     */
-    revoke: boolean;
 }
 
 /**
- * Check if a given object implements the PermitIssue interface.
+ * Check if a given object implements the BundlePreContentCommitment interface.
  */
-export function instanceOfPermitIssue(value: object): value is PermitIssue {
-    if (!('id' in value) || value['id'] === undefined) return false;
-    if (!('scope' in value) || value['scope'] === undefined) return false;
+export function instanceOfBundlePreContentCommitment(value: object): value is BundlePreContentCommitment {
     if (!('commitment' in value) || value['commitment'] === undefined) return false;
-    if (!('recipient' in value) || value['recipient'] === undefined) return false;
-    if (!('nonce' in value) || value['nonce'] === undefined) return false;
-    if (!('deadline' in value) || value['deadline'] === undefined) return false;
-    if (!('revoke' in value) || value['revoke'] === undefined) return false;
     return true;
 }
 
-export function PermitIssueFromJSON(json: any): PermitIssue {
-    return PermitIssueFromJSONTyped(json, false);
+export function BundlePreContentCommitmentFromJSON(json: any): BundlePreContentCommitment {
+    return BundlePreContentCommitmentFromJSONTyped(json, false);
 }
 
-export function PermitIssueFromJSONTyped(json: any, ignoreDiscriminator: boolean): PermitIssue {
+export function BundlePreContentCommitmentFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundlePreContentCommitment {
     if (json == null) {
         return json;
     }
     return {
         
-        'id': json['id'],
-        'scope': json['scope'],
         'commitment': json['commitment'],
-        'recipient': json['recipient'],
-        'nonce': json['nonce'],
-        'deadline': json['deadline'],
-        'revoke': json['revoke'],
     };
 }
 
-export function PermitIssueToJSON(json: any): PermitIssue {
-    return PermitIssueToJSONTyped(json, false);
+export function BundlePreContentCommitmentToJSON(json: any): BundlePreContentCommitment {
+    return BundlePreContentCommitmentToJSONTyped(json, false);
 }
 
-export function PermitIssueToJSONTyped(value?: PermitIssue | null, ignoreDiscriminator: boolean = false): any {
+export function BundlePreContentCommitmentToJSONTyped(value?: BundlePreContentCommitment | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'id': value['id'],
-        'scope': value['scope'],
         'commitment': value['commitment'],
-        'recipient': value['recipient'],
-        'nonce': value['nonce'],
-        'deadline': value['deadline'],
-        'revoke': value['revoke'],
     };
 }
 

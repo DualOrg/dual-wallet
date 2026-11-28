@@ -13,92 +13,61 @@
  * Do not edit the class manually.
  */
 
-import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
-import type { ActionBodyOneOf } from './ActionBodyOneOf';
+import { mapValues } from '../runtime';
+import type { BundleBodyDrop } from './BundleBodyDrop';
 import {
-    instanceOfActionBodyOneOf,
-    ActionBodyOneOfFromJSON,
-    ActionBodyOneOfFromJSONTyped,
-    ActionBodyOneOfToJSON,
-} from './ActionBodyOneOf';
-import type { ActionBodyOneOf1 } from './ActionBodyOneOf1';
-import {
-    instanceOfActionBodyOneOf1,
-    ActionBodyOneOf1FromJSON,
-    ActionBodyOneOf1FromJSONTyped,
-    ActionBodyOneOf1ToJSON,
-} from './ActionBodyOneOf1';
-import type { ActionBodyOneOf2 } from './ActionBodyOneOf2';
-import {
-    instanceOfActionBodyOneOf2,
-    ActionBodyOneOf2FromJSON,
-    ActionBodyOneOf2FromJSONTyped,
-    ActionBodyOneOf2ToJSON,
-} from './ActionBodyOneOf2';
-import type { ActionBodyOneOf3 } from './ActionBodyOneOf3';
-import {
-    instanceOfActionBodyOneOf3,
-    ActionBodyOneOf3FromJSON,
-    ActionBodyOneOf3FromJSONTyped,
-    ActionBodyOneOf3ToJSON,
-} from './ActionBodyOneOf3';
+    BundleBodyDropFromJSON,
+    BundleBodyDropFromJSONTyped,
+    BundleBodyDropToJSON,
+    BundleBodyDropToJSONTyped,
+} from './BundleBodyDrop';
 
 /**
- * @type ActionBody
- * What only some action types carry. Exactly one of the fields is set.
+ * 
  * @export
+ * @interface BundleActionBodyDrop
  */
-export type ActionBody = ActionBodyOneOf | ActionBodyOneOf1 | ActionBodyOneOf2 | ActionBodyOneOf3;
-
-export function ActionBodyFromJSON(json: any): ActionBody {
-    return ActionBodyFromJSONTyped(json, false);
+export interface BundleActionBodyDrop {
+    /**
+     * 
+     */
+    drop: BundleBodyDrop;
 }
 
-export function ActionBodyFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActionBody {
+/**
+ * Check if a given object implements the BundleActionBodyDrop interface.
+ */
+export function instanceOfBundleActionBodyDrop(value: object): value is BundleActionBodyDrop {
+    if (!('drop' in value) || value['drop'] === undefined) return false;
+    return true;
+}
+
+export function BundleActionBodyDropFromJSON(json: any): BundleActionBodyDrop {
+    return BundleActionBodyDropFromJSONTyped(json, false);
+}
+
+export function BundleActionBodyDropFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleActionBodyDrop {
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfActionBodyOneOf(json)) {
-        return ActionBodyOneOfFromJSONTyped(json, true);
-    }
-    if (instanceOfActionBodyOneOf1(json)) {
-        return ActionBodyOneOf1FromJSONTyped(json, true);
-    }
-    if (instanceOfActionBodyOneOf2(json)) {
-        return ActionBodyOneOf2FromJSONTyped(json, true);
-    }
-    if (instanceOfActionBodyOneOf3(json)) {
-        return ActionBodyOneOf3FromJSONTyped(json, true);
-    }
-    return {} as any;
+    return {
+        
+        'drop': BundleBodyDropFromJSON(json['drop']),
+    };
 }
 
-export function ActionBodyToJSON(json: any): any {
-    return ActionBodyToJSONTyped(json, false);
+export function BundleActionBodyDropToJSON(json: any): BundleActionBodyDrop {
+    return BundleActionBodyDropToJSONTyped(json, false);
 }
 
-export function ActionBodyToJSONTyped(value?: ActionBody | null, ignoreDiscriminator: boolean = false): any {
+export function BundleActionBodyDropToJSONTyped(value?: BundleActionBodyDrop | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfActionBodyOneOf(value)) {
-        return ActionBodyOneOfToJSON(value as ActionBodyOneOf);
-    }
-    if (instanceOfActionBodyOneOf1(value)) {
-        return ActionBodyOneOf1ToJSON(value as ActionBodyOneOf1);
-    }
-    if (instanceOfActionBodyOneOf2(value)) {
-        return ActionBodyOneOf2ToJSON(value as ActionBodyOneOf2);
-    }
-    if (instanceOfActionBodyOneOf3(value)) {
-        return ActionBodyOneOf3ToJSON(value as ActionBodyOneOf3);
-    }
-    return {};
+
+    return {
+        
+        'drop': BundleBodyDropToJSON(value['drop']),
+    };
 }
 

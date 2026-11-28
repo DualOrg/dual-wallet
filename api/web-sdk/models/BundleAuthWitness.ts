@@ -14,188 +14,80 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ActionBody } from './ActionBody';
-import {
-    ActionBodyFromJSON,
-    ActionBodyFromJSONTyped,
-    ActionBodyToJSON,
-    ActionBodyToJSONTyped,
-} from './ActionBody';
-import type { Permit2 } from './Permit2';
-import {
-    Permit2FromJSON,
-    Permit2FromJSONTyped,
-    Permit2ToJSON,
-    Permit2ToJSONTyped,
-} from './Permit2';
-import type { ActionAuth } from './ActionAuth';
-import {
-    ActionAuthFromJSON,
-    ActionAuthFromJSONTyped,
-    ActionAuthToJSON,
-    ActionAuthToJSONTyped,
-} from './ActionAuth';
-import type { ActionObjectsInner } from './ActionObjectsInner';
-import {
-    ActionObjectsInnerFromJSON,
-    ActionObjectsInnerFromJSONTyped,
-    ActionObjectsInnerToJSON,
-    ActionObjectsInnerToJSONTyped,
-} from './ActionObjectsInner';
-import type { ActionParams } from './ActionParams';
-import {
-    ActionParamsFromJSON,
-    ActionParamsFromJSONTyped,
-    ActionParamsToJSON,
-    ActionParamsToJSONTyped,
-} from './ActionParams';
-
 /**
- * One signed action, as the proof of its batch received it: the signature,
- * what it signed, and every object it named as it was before the action.
  * 
  * @export
- * @interface Action
+ * @interface BundleAuthWitness
  */
-export interface Action {
+export interface BundleAuthWitness {
     /**
-     * 
+     * A 65-byte signature (r, s, v) as 0x and 130 lowercase hex digits.
      */
-    version: number;
-    /**
-     * A 12-byte identifier as 0x and 24 lowercase hex digits.
-     */
-    id: string;
-    /**
-     * 
-     */
-    actionType: number;
-    /**
-     * A 20-byte address as 0x and 40 lowercase hex digits.
-     */
-    account: string;
-    /**
-     * A 20-byte address as 0x and 40 lowercase hex digits.
-     */
-    controller: string;
-    /**
-     * 
-     */
-    authType: number;
-    /**
-     * 
-     */
-    editor: number;
-    /**
-     * 
-     */
-    permit: Permit2 | null;
-    /**
-     * 
-     */
-    params: ActionParams;
+    signature: string;
     /**
      * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
      */
-    salt: string;
+    pubkeyX: string;
     /**
-     * An unsigned 64-bit number as a decimal string.
+     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
      */
-    deadline: string;
+    pubkeyY: string;
     /**
-     * 
+     * Bytes of any length as 0x and lowercase hex; `0x` when empty.
      */
-    auth: ActionAuth;
+    authenticatorData: string;
     /**
-     * 
+     * Bytes of any length as 0x and lowercase hex; `0x` when empty.
      */
-    objects: Array<ActionObjectsInner>;
-    /**
-     * 
-     */
-    body: ActionBody;
-    /**
-     * An unsigned 64-bit number as a decimal string.
-     */
-    whenCreated: string;
+    clientDataJson: string;
 }
 
 /**
- * Check if a given object implements the Action interface.
+ * Check if a given object implements the BundleAuthWitness interface.
  */
-export function instanceOfAction(value: object): value is Action {
-    if (!('version' in value) || value['version'] === undefined) return false;
-    if (!('id' in value) || value['id'] === undefined) return false;
-    if ((!('actionType' in (value as Record<string, any>)) && !('action_type' in (value as Record<string, any>))) || ((value as Record<string, any>)['actionType'] === undefined && (value as Record<string, any>)['action_type'] === undefined)) return false;
-    if (!('account' in value) || value['account'] === undefined) return false;
-    if (!('controller' in value) || value['controller'] === undefined) return false;
-    if ((!('authType' in (value as Record<string, any>)) && !('auth_type' in (value as Record<string, any>))) || ((value as Record<string, any>)['authType'] === undefined && (value as Record<string, any>)['auth_type'] === undefined)) return false;
-    if (!('editor' in value) || value['editor'] === undefined) return false;
-    if (!('permit' in value) || value['permit'] === undefined) return false;
-    if (!('params' in value) || value['params'] === undefined) return false;
-    if (!('salt' in value) || value['salt'] === undefined) return false;
-    if (!('deadline' in value) || value['deadline'] === undefined) return false;
-    if (!('auth' in value) || value['auth'] === undefined) return false;
-    if (!('objects' in value) || value['objects'] === undefined) return false;
-    if (!('body' in value) || value['body'] === undefined) return false;
-    if ((!('whenCreated' in (value as Record<string, any>)) && !('when_created' in (value as Record<string, any>))) || ((value as Record<string, any>)['whenCreated'] === undefined && (value as Record<string, any>)['when_created'] === undefined)) return false;
+export function instanceOfBundleAuthWitness(value: object): value is BundleAuthWitness {
+    if (!('signature' in value) || value['signature'] === undefined) return false;
+    if ((!('pubkeyX' in (value as Record<string, any>)) && !('pubkey_x' in (value as Record<string, any>))) || ((value as Record<string, any>)['pubkeyX'] === undefined && (value as Record<string, any>)['pubkey_x'] === undefined)) return false;
+    if ((!('pubkeyY' in (value as Record<string, any>)) && !('pubkey_y' in (value as Record<string, any>))) || ((value as Record<string, any>)['pubkeyY'] === undefined && (value as Record<string, any>)['pubkey_y'] === undefined)) return false;
+    if ((!('authenticatorData' in (value as Record<string, any>)) && !('authenticator_data' in (value as Record<string, any>))) || ((value as Record<string, any>)['authenticatorData'] === undefined && (value as Record<string, any>)['authenticator_data'] === undefined)) return false;
+    if ((!('clientDataJson' in (value as Record<string, any>)) && !('client_data_json' in (value as Record<string, any>))) || ((value as Record<string, any>)['clientDataJson'] === undefined && (value as Record<string, any>)['client_data_json'] === undefined)) return false;
     return true;
 }
 
-export function ActionFromJSON(json: any): Action {
-    return ActionFromJSONTyped(json, false);
+export function BundleAuthWitnessFromJSON(json: any): BundleAuthWitness {
+    return BundleAuthWitnessFromJSONTyped(json, false);
 }
 
-export function ActionFromJSONTyped(json: any, ignoreDiscriminator: boolean): Action {
+export function BundleAuthWitnessFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleAuthWitness {
     if (json == null) {
         return json;
     }
     return {
         
-        'version': json['version'],
-        'id': json['id'],
-        'actionType': json['action_type'],
-        'account': json['account'],
-        'controller': json['controller'],
-        'authType': json['auth_type'],
-        'editor': json['editor'],
-        'permit': Permit2FromJSON(json['permit']),
-        'params': ActionParamsFromJSON(json['params']),
-        'salt': json['salt'],
-        'deadline': json['deadline'],
-        'auth': ActionAuthFromJSON(json['auth']),
-        'objects': ((json['objects'] as Array<any>).map(ActionObjectsInnerFromJSON)),
-        'body': ActionBodyFromJSON(json['body']),
-        'whenCreated': json['when_created'],
+        'signature': json['signature'],
+        'pubkeyX': json['pubkey_x'],
+        'pubkeyY': json['pubkey_y'],
+        'authenticatorData': json['authenticator_data'],
+        'clientDataJson': json['client_data_json'],
     };
 }
 
-export function ActionToJSON(json: any): Action {
-    return ActionToJSONTyped(json, false);
+export function BundleAuthWitnessToJSON(json: any): BundleAuthWitness {
+    return BundleAuthWitnessToJSONTyped(json, false);
 }
 
-export function ActionToJSONTyped(value?: Action | null, ignoreDiscriminator: boolean = false): any {
+export function BundleAuthWitnessToJSONTyped(value?: BundleAuthWitness | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'version': value['version'],
-        'id': value['id'],
-        'action_type': value['actionType'],
-        'account': value['account'],
-        'controller': value['controller'],
-        'auth_type': value['authType'],
-        'editor': value['editor'],
-        'permit': Permit2ToJSON(value['permit']),
-        'params': ActionParamsToJSON(value['params']),
-        'salt': value['salt'],
-        'deadline': value['deadline'],
-        'auth': ActionAuthToJSON(value['auth']),
-        'objects': ((value['objects'] as Array<any>).map(ActionObjectsInnerToJSON)),
-        'body': ActionBodyToJSON(value['body']),
-        'when_created': value['whenCreated'],
+        'signature': value['signature'],
+        'pubkey_x': value['pubkeyX'],
+        'pubkey_y': value['pubkeyY'],
+        'authenticator_data': value['authenticatorData'],
+        'client_data_json': value['clientDataJson'],
     };
 }
 

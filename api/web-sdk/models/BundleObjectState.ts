@@ -13,88 +13,66 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { BundleObjectStateExisting } from './BundleObjectStateExisting';
+import {
+    instanceOfBundleObjectStateExisting,
+    BundleObjectStateExistingFromJSON,
+    BundleObjectStateExistingFromJSONTyped,
+    BundleObjectStateExistingToJSON,
+} from './BundleObjectStateExisting';
+import type { BundleObjectStateNew } from './BundleObjectStateNew';
+import {
+    instanceOfBundleObjectStateNew,
+    BundleObjectStateNewFromJSON,
+    BundleObjectStateNewFromJSONTyped,
+    BundleObjectStateNewToJSON,
+} from './BundleObjectStateNew';
+
 /**
- * An object as its fingerprint commits it.
+ * @type BundleObjectState
+ * 
  * @export
- * @interface ModelObject
  */
-export interface ModelObject {
-    /**
-     * A 12-byte identifier as 0x and 24 lowercase hex digits.
-     */
-    id: string;
-    /**
-     * A 20-byte address as 0x and 40 lowercase hex digits.
-     */
-    owner: string;
-    /**
-     * An unsigned 64-bit number as a decimal string.
-     */
-    nonce: string;
-    /**
-     * A 12-byte identifier as 0x and 24 lowercase hex digits.
-     */
-    templateId: string;
-    /**
-     * Flag bits; 2 marks a deleted object.
-     */
-    flags: number;
-    /**
-     * A 32-byte fingerprint as 0x and 64 lowercase hex digits.
-     */
-    contentCommitment: string;
+export type BundleObjectState = BundleObjectStateExisting | BundleObjectStateNew;
+
+export function BundleObjectStateFromJSON(json: any): BundleObjectState {
+    return BundleObjectStateFromJSONTyped(json, false);
 }
 
-/**
- * Check if a given object implements the ModelObject interface.
- */
-export function instanceOfModelObject(value: object): value is ModelObject {
-    if (!('id' in value) || value['id'] === undefined) return false;
-    if (!('owner' in value) || value['owner'] === undefined) return false;
-    if (!('nonce' in value) || value['nonce'] === undefined) return false;
-    if ((!('templateId' in (value as Record<string, any>)) && !('template_id' in (value as Record<string, any>))) || ((value as Record<string, any>)['templateId'] === undefined && (value as Record<string, any>)['template_id'] === undefined)) return false;
-    if (!('flags' in value) || value['flags'] === undefined) return false;
-    if ((!('contentCommitment' in (value as Record<string, any>)) && !('content_commitment' in (value as Record<string, any>))) || ((value as Record<string, any>)['contentCommitment'] === undefined && (value as Record<string, any>)['content_commitment'] === undefined)) return false;
-    return true;
-}
-
-export function ModelObjectFromJSON(json: any): ModelObject {
-    return ModelObjectFromJSONTyped(json, false);
-}
-
-export function ModelObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): ModelObject {
+export function BundleObjectStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): BundleObjectState {
     if (json == null) {
         return json;
     }
-    return {
-        
-        'id': json['id'],
-        'owner': json['owner'],
-        'nonce': json['nonce'],
-        'templateId': json['template_id'],
-        'flags': json['flags'],
-        'contentCommitment': json['content_commitment'],
-    };
+    if (typeof json !== 'object') {
+        return json;
+    }
+    if (instanceOfBundleObjectStateExisting(json)) {
+        return BundleObjectStateExistingFromJSONTyped(json, true);
+    }
+    if (instanceOfBundleObjectStateNew(json)) {
+        return BundleObjectStateNewFromJSONTyped(json, true);
+    }
+    return {} as any;
 }
 
-export function ModelObjectToJSON(json: any): ModelObject {
-    return ModelObjectToJSONTyped(json, false);
+export function BundleObjectStateToJSON(json: any): any {
+    return BundleObjectStateToJSONTyped(json, false);
 }
 
-export function ModelObjectToJSONTyped(value?: ModelObject | null, ignoreDiscriminator: boolean = false): any {
+export function BundleObjectStateToJSONTyped(value?: BundleObjectState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-
-    return {
-        
-        'id': value['id'],
-        'owner': value['owner'],
-        'nonce': value['nonce'],
-        'template_id': value['templateId'],
-        'flags': value['flags'],
-        'content_commitment': value['contentCommitment'],
-    };
+    if (typeof value !== 'object') {
+        return value;
+    }
+    if (instanceOfBundleObjectStateExisting(value)) {
+        return BundleObjectStateExistingToJSON(value as BundleObjectStateExisting);
+    }
+    if (instanceOfBundleObjectStateNew(value)) {
+        return BundleObjectStateNewToJSON(value as BundleObjectStateNew);
+    }
+    return {};
 }
 
